@@ -65,7 +65,19 @@ permalink: url-de-la-page.html
 
 Le paramètre `permalink` est optionnel.
 
-L'ordre des pages est purement alphabétique. Vous pouvez utiliser une numérotation (dans les noms de fichiers) pour déterminer l'ordre, par exemple: `10-typographie.md`, `20-webfonts.md`, `30-sources.md`, etc.
+### Ordre des pages
+
+Les pages sont triées selon le paramètre `order` (un nombre) indiqué dans l'en-tête :
+
+```
+---
+layout: page
+title: Webfonts
+order: 20
+---
+```
+
+Les pages sans `order` sont placées en tête du menu, dans l'ordre alphabétique des noms de fichiers. Conseil : soit vous donnez un `order` à toutes les pages, soit à aucune. Si vous n'utilisez pas `order`, numérotez les noms de fichiers pour fixer l'ordre, par exemple : `10-typographie.md`, `20-webfonts.md`, `30-sources.md`, etc.
 
 ⚠️ **Important:** La page que vous utilisez comme page d'accueil devra avoir comme valeur `permalink: index.html`. Sans cela, votre page d'accueil affichera le contenu du README avec une mise en page cassée.
 
@@ -87,6 +99,16 @@ footer_col_1: <ul class="contact-list">
   <li>2017–2021</li></ul>
 footer_col_2: <ul class="social-media-list"><li><a href="https://github.com/github-link">Github Link</a></li></ul>
 footer_col_3: Un cours sur diverses procédures pour gérer un serveur web.
+```
+
+## Libellés d'accessibilité
+
+Les textes destinés aux lecteurs d'écran ont une valeur par défaut en français. On peut les remplacer dans `_config.yml` :
+
+```
+skip_menu: Aller au menu secondaire          # lien d'évitement vers le menu
+nav_second_label: Pages du cours             # nom du menu des pages
+nav_second_label_bottom: Pages du cours (bas de page)
 ```
 
 ## Bloquer l'indexation

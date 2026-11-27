@@ -1,9 +1,19 @@
 
 // Liens sortants dans nouveau tab: 
 
+// Le texte masqué annonce le nouvel onglet aux lecteurs d'écran.
+var newTabLabel = document.documentElement.lang.indexOf('en') === 0 ? ' (new tab)' : ' (nouvel onglet)';
+
 for (var links = document.links, i = 0, a; a = links[i]; i++) {
   if (a.host !== location.host) {
     a.target = '_blank';
+    a.rel = 'noopener';
+    if (a.textContent.trim() !== '') {
+      var hint = document.createElement('span');
+      hint.className = 'visually-hidden';
+      hint.textContent = newTabLabel;
+      a.appendChild(hint);
+    }
   }
 }
 

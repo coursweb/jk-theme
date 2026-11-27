@@ -27,15 +27,15 @@ while (i--) {
   if (legend) {
 
     // préparer la légende:
+    // aria-hidden : le texte est déjà annoncé via l'attribut alt,
+    // inutile que les lecteurs d'écran le lisent deux fois.
     var node = document.createElement("figcaption");
-    var textnode = document.createTextNode(legend);
-    node.appendChild(textnode); // puts text inside html
+    node.className = "figcaption";
+    node.setAttribute("aria-hidden", "true");
+    node.textContent = legend;
 
     // insérer après l'image:
     images[i].parentNode.insertBefore(node, images[i].nextSibling);
-
-    // idée: envelopper dans un élément <figure>
-    // https://plainjs.com/javascript/manipulation/wrap-an-html-structure-around-an-element-28/
 
   } // end if (legend)
     

@@ -85,5 +85,8 @@
       white-space: pre-wrap;
     }
   </style>
-<script async src="https://cpwebassets.codepen.io/assets/embed/ei.js"></script>
+  {% comment %} Script CodePen chargé seulement si la page contient un embed {% endcomment %}
+  {% if content contains 'codepen' %}
+  <script async src="https://cpwebassets.codepen.io/assets/embed/ei.js"></script>
+  {% endif %}
 </head>

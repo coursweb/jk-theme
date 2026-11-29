@@ -42,9 +42,96 @@ figcaption {
 	cursor: auto;
 }
 
-.mfp-figure figure,
-.mfp-content img.mfp-img {
+/*
+ * Figures générées par coursweb.js
+ */
+
+.post-content .figure-auto {
+	margin-bottom: $spacing-unit;
+
+	img {
+		margin-bottom: 0.25em;
+	}
+}
+
+.post-content .image-link {
+	display: inline-block;
+
+	&:focus-visible {
+		outline: 3px solid $brand-color-dark;
+		outline-offset: 3px;
+	}
+}
+
+/*
+ * Visionneuse d'images (<dialog class="lightbox">)
+ */
+
+.lightbox {
+	max-width: 95vw;
+	max-height: 95vh;
+	padding: 0;
 	border: 0;
+	background: transparent;
+	overflow: visible;
+	cursor: zoom-out;
+
+	&::backdrop {
+		background-color: rgba(0, 0, 0, 0.85);
+	}
+
+	&[open] {
+		animation: lightbox-in 0.2s ease-out;
+	}
+}
+
+.lightbox-figure {
+	margin: 0;
+	text-align: center;
+}
+
+.lightbox-img {
+	display: block;
+	max-width: 95vw;
+	max-height: 85vh;
+	margin: 0 auto;
+	border: 0;
+	object-fit: contain;
+	background-color: $background-color;
+}
+
+.lightbox-caption {
+	margin-top: 0.5em;
+	color: #fff;
+	font-size: $small-font-size;
+}
+
+.lightbox-close {
+	position: fixed;
+	top: 0.5rem;
+	right: 1rem;
+	padding: 0 0.3em;
+	border: 0;
+	background: transparent;
+	color: #fff;
+	font-size: 2.5rem;
+	line-height: 1;
+	cursor: pointer;
+
+	&:focus-visible {
+		outline: 3px solid $brand-color;
+	}
+}
+
+@keyframes lightbox-in {
+	from { opacity: 0; transform: scale(0.97); }
+	to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.lightbox[open] {
+		animation: none;
+	}
 }
 
 .post-content tbody {

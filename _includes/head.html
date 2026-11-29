@@ -14,7 +14,6 @@
   | append: site.github.build_revision
   | relative_url
   }}">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/magnific-popup.js/1.1.0/magnific-popup.min.css" integrity="sha512-+EoPw+Fiwh6eSeRK7zwIKG2MA8i3rV/DGa3tdttQGgWyatG/SkncT53KHQaS5Jh9MNOT3dmFL0FjTY08And/Cw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
   <style>
     /* 
@@ -71,6 +70,10 @@
     .reveal.center section img {
       margin-top: -12vh;
       max-height: 70vh;
+    }
+
+    .reveal.center figure {
+      margin: 0;
     }
 
     .reveal.center .figcaption {

@@ -8,7 +8,8 @@
  * - la présentation est construite dans un conteneur séparé, à partir
  *   d'une copie du contenu : la page elle-même n'est pas modifiée ;
  * - la feuille de style du site est désactivée (pas supprimée) ;
- * - on quitte avec le bouton « Quitter » ou la touche Échap :
+ * - on quitte avec la touche Échap (rien n'est affiché à l'écran
+ *   pour le public) :
  *   la page revient telle quelle, à la même position.
  */
 
@@ -20,12 +21,6 @@
   var trigger = document.getElementById('slideshow');
   var source = document.getElementById('post-content');
   if (!trigger || !source) return;
-
-  var isEnglish = (document.documentElement.lang || '').indexOf('en') === 0;
-  var labels = {
-    exit: isEnglish ? 'Exit' : 'Quitter',
-    exitHint: isEnglish ? 'Exit the slideshow (Esc)' : 'Quitter la présentation (Échap)'
-  };
 
   var state = null; // présentation en cours
 
@@ -160,15 +155,6 @@
       container.className = 'reveal jk-slideshow';
       container.appendChild(buildSlides());
 
-      var exitButton = document.createElement('button');
-      exitButton.type = 'button';
-      exitButton.className = 'jk-slideshow-exit';
-      exitButton.textContent = labels.exit;
-      exitButton.title = labels.exitHint;
-      exitButton.addEventListener('click', stop);
-
-      // Le bouton est dans le conteneur : le reste de <body> est masqué.
-      container.appendChild(exitButton);
       document.body.appendChild(container);
       window.scrollTo(0, 0);
 

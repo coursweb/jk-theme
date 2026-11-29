@@ -1,8 +1,13 @@
+---
+# Ce bloc (même vide) indique à Jekyll de traiter ce fichier : il est
+# publié minifié sous assets/css/style.css (le contenu reste du CSS natif).
+---
 @charset "utf-8";
 
 /*
  * jk-theme : feuille de style principale
- * CSS natif, sans préprocesseur.
+ * CSS natif, sans préprocesseur : l'extension .scss sert uniquement
+ * à ce que Jekyll le minifie lors de la génération du site.
  *
  * Sommaire
  *  1. Variables

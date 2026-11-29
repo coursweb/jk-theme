@@ -11,7 +11,10 @@
   var labels = {
     newTab: isEnglish ? ' (new tab)' : ' (nouvel onglet)',
     zoom: isEnglish ? 'Enlarge image' : "Agrandir l'image",
-    close: isEnglish ? 'Close' : 'Fermer'
+    close: isEnglish ? 'Close' : 'Fermer',
+    copy: isEnglish ? 'Copy code' : 'Copier le code',
+    copied: isEnglish ? 'Code copied' : 'Code copié',
+    copyFailed: isEnglish ? 'Copy failed' : 'Échec de la copie'
   };
 
   var content = document.querySelector('.post-content');
@@ -174,6 +177,99 @@
     boxCaption.hidden = !boxCaption.textContent.trim();
     box.showModal();
   });
+
+
+  // Blocs de code : bouton « Copier »
+  // **********************************
+  // Chaque bloc <pre><code> reçoit un bouton qui copie son contenu.
+  // Le bouton est placé dans un conteneur .code-block (position relative).
+  // Une zone role="status" annonce le résultat aux lecteurs d'écran.
+
+  var ICON_COPY = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">' +
+    '<rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/>' +
+    '<path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+  var ICON_DONE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">' +
+    '<path d="M5 12l5 5 9-10" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  var copyStatus = null;
+
+  function announce(message) {
+    if (!copyStatus) {
+      copyStatus = document.createElement('div');
+      copyStatus.className = 'visually-hidden';
+      copyStatus.setAttribute('role', 'status');
+      document.body.appendChild(copyStatus);
+    }
+    copyStatus.textContent = '';
+    // Léger délai pour que le même message soit annoncé à chaque fois
+    setTimeout(function () { copyStatus.textContent = message; }, 50);
+  }
+
+  // Copie de secours (page sans HTTPS, ancien navigateur)
+  function copyWithTextarea(text) {
+    var previousFocus = document.activeElement;
+    var area = document.createElement('textarea');
+    area.value = text;
+    area.setAttribute('readonly', '');
+    area.style.position = 'fixed';
+    area.style.opacity = '0';
+    document.body.appendChild(area);
+    area.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    area.remove();
+    if (previousFocus && previousFocus.focus) previousFocus.focus();
+    return ok ? Promise.resolve() : Promise.reject(new Error('execCommand'));
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).catch(function () {
+        return copyWithTextarea(text);
+      });
+    }
+    return copyWithTextarea(text);
+  }
+
+  if (content) {
+    content.querySelectorAll('pre').forEach(function (pre) {
+      var code = pre.querySelector('code');
+      if (!code || pre.closest('.code-block')) return;
+
+      var wrapper = document.createElement('div');
+      wrapper.className = 'code-block';
+      pre.parentNode.insertBefore(wrapper, pre);
+      wrapper.appendChild(pre);
+
+      var button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'code-copy';
+      button.setAttribute('aria-label', labels.copy);
+      button.title = labels.copy;
+      button.innerHTML = ICON_COPY;
+      wrapper.appendChild(button);
+
+      var resetTimer = null;
+      button.addEventListener('click', function () {
+        var text = code.textContent.replace(/\n$/, '');
+        copyText(text).then(function () {
+          button.classList.add('is-copied');
+          button.innerHTML = ICON_DONE;
+          button.title = labels.copied;
+          announce(labels.copied);
+        }, function () {
+          button.title = labels.copyFailed;
+          announce(labels.copyFailed);
+        });
+        clearTimeout(resetTimer);
+        resetTimer = setTimeout(function () {
+          button.classList.remove('is-copied');
+          button.innerHTML = ICON_COPY;
+          button.title = labels.copy;
+        }, 2000);
+      });
+    });
+  }
 
 
   // Listes de cartes

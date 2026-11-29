@@ -105,8 +105,8 @@
 
     // Pas d'id en double avec la page (masquée mais toujours présente)
     slides.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
-    // Pas d'ancres anchor-js dans les titres
-    slides.querySelectorAll('.anchorjs-link').forEach(function (el) { el.remove(); });
+    // Pas d'ancres anchor-js dans les titres, ni de boutons « Copier »
+    slides.querySelectorAll('.anchorjs-link, .code-copy').forEach(function (el) { el.remove(); });
 
     slides.querySelectorAll(':scope > hr').forEach(function (el) { el.remove(); });
 

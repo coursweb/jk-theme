@@ -1,0 +1,151 @@
+/*
+ * jk-theme : styles du mode présentation (slideshow)
+ *
+ * Chargé par assets/js/slideshow.js au lancement de la présentation,
+ * en plus de reveal.css et du thème Reveal. Pendant la présentation,
+ * la feuille de style du site (style.css) est désactivée, puis réactivée
+ * quand on quitte.
+ *
+ * La présentation est construite dans <div class="reveal jk-slideshow">,
+ * ajouté à la fin de <body>. Le reste de la page est masqué.
+ */
+
+/* Masquer la page pendant la présentation */
+
+html.is-slideshow body > :not(.jk-slideshow) {
+  display: none !important;
+}
+
+/* Texte réservé aux lecteurs d'écran (style.css est désactivé) */
+
+.jk-slideshow .visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Mise en page des diapositives */
+
+.jk-slideshow,
+.jk-slideshow .slides,
+.jk-slideshow .slides section {
+  height: 100vh;
+  font-size: 5vmin;
+}
+
+.jk-slideshow .slides section {
+  text-align: left;
+}
+
+.jk-slideshow .slides h1,
+.jk-slideshow .slides h2,
+.jk-slideshow .slides h3,
+.jk-slideshow .slides h4 {
+  hyphens: none;
+  word-wrap: normal;
+  text-align: center;
+}
+
+.jk-slideshow .slides h1 { font-size: 3em; }
+.jk-slideshow .slides h2 { font-size: 2.6em; }
+.jk-slideshow .slides h3 { font-size: 2.2em; }
+.jk-slideshow .slides h4 { font-size: 1.8em; }
+
+/* Images */
+
+.jk-slideshow img {
+  object-fit: contain;
+}
+
+.jk-slideshow section img {
+  margin-top: 0;
+  max-height: 70vh;
+}
+
+.jk-slideshow figure {
+  margin: 0;
+}
+
+.jk-slideshow .figcaption {
+  font-size: 0.8em;
+}
+
+/* Code */
+
+.jk-slideshow pre code {
+  background-color: #fff;
+  padding: 2em;
+  white-space: pre-wrap;
+}
+
+/* Coloration syntaxique (Rouge), reprise de style.css */
+
+.jk-slideshow .highlight {
+  background: #fff;
+}
+
+.jk-slideshow .highlight .c   { color: #998; font-style: italic; }              /* Comment */
+.jk-slideshow .highlight .err { color: #a61717; background-color: #e3d2d2; }    /* Error */
+.jk-slideshow .highlight .k   { font-weight: bold; }                            /* Keyword */
+.jk-slideshow .highlight .o   { font-weight: bold; }                            /* Operator */
+.jk-slideshow .highlight .cm  { color: #998; font-style: italic; }              /* Comment.Multiline */
+.jk-slideshow .highlight .cp  { color: #999; font-weight: bold; }               /* Comment.Preproc */
+.jk-slideshow .highlight .c1  { color: #998; font-style: italic; }              /* Comment.Single */
+.jk-slideshow .highlight .cs  { color: #999; font-weight: bold; font-style: italic; } /* Comment.Special */
+.jk-slideshow .highlight .gd  { color: #000; background-color: #fdd; }          /* Generic.Deleted */
+.jk-slideshow .highlight .gd .x { color: #000; background-color: #faa; }        /* Generic.Deleted.Specific */
+.jk-slideshow .highlight .ge  { font-style: italic; }                           /* Generic.Emph */
+.jk-slideshow .highlight .gr  { color: #a00; }                                  /* Generic.Error */
+.jk-slideshow .highlight .gh  { color: #999; }                                  /* Generic.Heading */
+.jk-slideshow .highlight .gi  { color: #000; background-color: #dfd; }          /* Generic.Inserted */
+.jk-slideshow .highlight .gi .x { color: #000; background-color: #afa; }        /* Generic.Inserted.Specific */
+.jk-slideshow .highlight .go  { color: #888; }                                  /* Generic.Output */
+.jk-slideshow .highlight .gp  { color: #555; }                                  /* Generic.Prompt */
+.jk-slideshow .highlight .gs  { font-weight: bold; }                            /* Generic.Strong */
+.jk-slideshow .highlight .gu  { color: #aaa; }                                  /* Generic.Subheading */
+.jk-slideshow .highlight .gt  { color: #a00; }                                  /* Generic.Traceback */
+.jk-slideshow .highlight .kc  { font-weight: bold; }                            /* Keyword.Constant */
+.jk-slideshow .highlight .kd  { font-weight: bold; }                            /* Keyword.Declaration */
+.jk-slideshow .highlight .kp  { font-weight: bold; }                            /* Keyword.Pseudo */
+.jk-slideshow .highlight .kr  { font-weight: bold; }                            /* Keyword.Reserved */
+.jk-slideshow .highlight .kt  { color: #458; font-weight: bold; }               /* Keyword.Type */
+.jk-slideshow .highlight .m   { color: #099; }                                  /* Literal.Number */
+.jk-slideshow .highlight .s   { color: #d14; }                                  /* Literal.String */
+.jk-slideshow .highlight .na  { color: #008080; }                               /* Name.Attribute */
+.jk-slideshow .highlight .nb  { color: #0086B3; }                               /* Name.Builtin */
+.jk-slideshow .highlight .nc  { color: #458; font-weight: bold; }               /* Name.Class */
+.jk-slideshow .highlight .no  { color: #008080; }                               /* Name.Constant */
+.jk-slideshow .highlight .ni  { color: #800080; }                               /* Name.Entity */
+.jk-slideshow .highlight .ne  { color: #900; font-weight: bold; }               /* Name.Exception */
+.jk-slideshow .highlight .nf  { color: #900; font-weight: bold; }               /* Name.Function */
+.jk-slideshow .highlight .nn  { color: #555; }                                  /* Name.Namespace */
+.jk-slideshow .highlight .nt  { color: #000080; }                               /* Name.Tag */
+.jk-slideshow .highlight .nv  { color: #008080; }                               /* Name.Variable */
+.jk-slideshow .highlight .ow  { font-weight: bold; }                            /* Operator.Word */
+.jk-slideshow .highlight .w   { color: #bbb; }                                  /* Text.Whitespace */
+.jk-slideshow .highlight .mf  { color: #099; }                                  /* Literal.Number.Float */
+.jk-slideshow .highlight .mh  { color: #099; }                                  /* Literal.Number.Hex */
+.jk-slideshow .highlight .mi  { color: #099; }                                  /* Literal.Number.Integer */
+.jk-slideshow .highlight .mo  { color: #099; }                                  /* Literal.Number.Oct */
+.jk-slideshow .highlight .sb  { color: #d14; }                                  /* Literal.String.Backtick */
+.jk-slideshow .highlight .sc  { color: #d14; }                                  /* Literal.String.Char */
+.jk-slideshow .highlight .sd  { color: #d14; }                                  /* Literal.String.Doc */
+.jk-slideshow .highlight .s2  { color: #d14; }                                  /* Literal.String.Double */
+.jk-slideshow .highlight .se  { color: #d14; }                                  /* Literal.String.Escape */
+.jk-slideshow .highlight .sh  { color: #d14; }                                  /* Literal.String.Heredoc */
+.jk-slideshow .highlight .si  { color: #d14; }                                  /* Literal.String.Interpol */
+.jk-slideshow .highlight .sx  { color: #d14; }                                  /* Literal.String.Other */
+.jk-slideshow .highlight .sr  { color: #009926; }                               /* Literal.String.Regex */
+.jk-slideshow .highlight .s1  { color: #d14; }                                  /* Literal.String.Single */
+.jk-slideshow .highlight .ss  { color: #990073; }                               /* Literal.String.Symbol */
+.jk-slideshow .highlight .bp  { color: #999; }                                  /* Name.Builtin.Pseudo */
+.jk-slideshow .highlight .vc  { color: #008080; }                               /* Name.Variable.Class */
+.jk-slideshow .highlight .vg  { color: #008080; }                               /* Name.Variable.Global */
+.jk-slideshow .highlight .vi  { color: #008080; }                               /* Name.Variable.Instance */
+.jk-slideshow .highlight .il  { color: #099; }                                  /* Literal.Number.Integer.Long */

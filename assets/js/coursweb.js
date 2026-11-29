@@ -196,7 +196,7 @@
 
   // Boutons d'action (modifier / slideshow) visibles après défilement
   // *****************************************************************
-  // L'effet n'est visible que sur grand écran (voir _modules-action-buttons.scss).
+  // L'effet n'est visible que sur grand écran (voir style.css, section 9).
 
   var source = document.querySelector('.source');
 

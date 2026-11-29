@@ -67,17 +67,7 @@ Le paramètre `permalink` est optionnel.
 
 ### Ordre des pages
 
-Les pages sont triées selon le paramètre `order` (un nombre) indiqué dans l'en-tête :
-
-```
----
-layout: page
-title: Webfonts
-order: 20
----
-```
-
-Les pages sans `order` sont placées en tête du menu, dans l'ordre alphabétique des noms de fichiers. Conseil : soit vous donnez un `order` à toutes les pages, soit à aucune. Si vous n'utilisez pas `order`, numérotez les noms de fichiers pour fixer l'ordre, par exemple : `10-typographie.md`, `20-webfonts.md`, `30-sources.md`, etc.
+Les pages apparaissent dans le menu selon l'ordre alphabétique des noms de fichiers (sans tenir compte des majuscules). Utilisez une numérotation dans les noms de fichiers pour déterminer l'ordre, par exemple : `10-typographie.md`, `20-webfonts.md`, `30-sources.md`, etc.
 
 ⚠️ **Important:** La page que vous utilisez comme page d'accueil devra avoir comme valeur `permalink: index.html`. Sans cela, votre page d'accueil affichera le contenu du README avec une mise en page cassée.
 

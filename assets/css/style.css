@@ -9,16 +9,15 @@
  *  2. Polices
  *  3. Base (reset, typographie, liens, code, images)
  *  4. Mise en page (en-tête, pied de page, contenu)
- *  5. Navigation : page d'accueil (index)
- *  6. Navigation : menu principal
- *  7. Navigation : menu secondaire
- *  8. Cartes
- *  9. Boutons d'action (modifier, slideshow)
- * 10. Tableaux
- * 11. Ajustements (figures, visionneuse, notes, accessibilité…)
- * 12. Utilitaires
- * 13. Coloration syntaxique
- * 14. Impression
+ *  5. Navigation : menu principal
+ *  6. Navigation : menu secondaire
+ *  7. Cartes
+ *  8. Boutons d'action (modifier, slideshow)
+ *  9. Tableaux
+ * 10. Ajustements (figures, visionneuse, notes, accessibilité…)
+ * 11. Utilitaires
+ * 12. Coloration syntaxique
+ * 13. Impression
  *
  * Points de rupture (les variables CSS ne fonctionnent pas
  * dans les media queries) :
@@ -260,20 +259,6 @@ pre > code {
   clear: both;
 }
 
-/* Icônes */
-
-.icon > svg {
-  display: inline-block;
-  width: 16px;
-  height: 16px;
-  vertical-align: middle;
-}
-
-.icon > svg path {
-  fill: var(--color-grey);
-}
-
-
 /* ==========================================================================
    4. Mise en page
    ========================================================================== */
@@ -372,27 +357,9 @@ pre > code {
   padding: var(--spacing) 0;
 }
 
-.page-heading {
-  font-size: 20px;
-}
-
-.post-list {
-  margin-left: 0;
-  list-style: none;
-}
-
-.post-list > li {
-  margin-bottom: var(--spacing);
-}
-
 .post-meta {
   font-size: var(--font-size-small);
   color: var(--color-grey);
-}
-
-.post-link {
-  display: block;
-  font-size: 24px;
 }
 
 /* Articles et pages */
@@ -476,168 +443,8 @@ pre > code {
   font-weight: var(--font-weight-bold);
 }
 
-/* Contributeurs */
-
-.contributors {
-  margin: 1em 0;
-  list-style: none;
-  display: flex;
-  flex-wrap: wrap;
-}
-
-.contributors h3 {
-  font-size: 1em;
-  width: 100%;
-}
-
-.contributors li {
-  margin-right: 0.5em;
-}
-
-.contributors span {
-  display: none;
-}
-
-.contributors img {
-  width: 3em;
-  height: auto;
-  border-radius: 0.5em;
-  margin: 0;
-}
-
-
 /* ==========================================================================
-   5. Navigation : page d'accueil (index)
-   ========================================================================== */
-
-.index-menu {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1em;
-}
-
-a.index-link {
-  display: block;
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  margin: 0;
-  padding-top: 7%;
-  padding-bottom: 7%;
-  overflow: hidden;
-  text-align: center;
-  line-height: 5;
-  color: #fff;
-  font-size: 130%;
-  background-color: #00b9a2;
-}
-
-a.index-link:hover {
-  background-color: var(--color-brand-dark);
-  text-decoration: none;
-}
-
-.home-slogan {
-  text-align: center;
-  font-size: 1.3em;
-  margin-bottom: 1em;
-}
-
-/* Cercles décoratifs derrière le titre */
-
-a.index-link::before,
-a.index-link::after {
-  display: block;
-  position: absolute;
-  width: 3em;
-  height: 3em;
-  top: calc(50% - 1.5em);
-  left: calc(50% - 1.5em);
-  background-color: var(--color-brand-dark);
-  border-radius: 1.5em;
-  z-index: -1;
-  content: "";
-}
-
-a.index-link::after {
-  width: 7em;
-  height: 7em;
-  top: calc(50% - 3.5em);
-  left: calc(50% - 3.5em);
-  border-radius: 3.5em;
-  background-color: #00a994;
-  z-index: -2;
-}
-
-@media screen and (min-width: 600px) {
-  a.index-link {
-    font-size: 160%;
-  }
-
-  .index-menu {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media screen and (min-width: 960px) {
-  .index-menu {
-    grid-template-columns: repeat(4, 1fr);
-  }
-}
-
-@media screen and (min-width: 1160px) {
-  .index-menu {
-    grid-template-columns: repeat(5, 1fr);
-  }
-}
-
-/* Couvertures d'albums */
-
-a.index-link.chapter-html,
-a.index-link.chapter-typo,
-a.index-link.chapter-js,
-a.index-link.chapter-git,
-a.index-link.chapter-figma {
-  font: 0/0 a;
-  text-shadow: none;
-  color: transparent;
-  background-size: contain;
-  padding-bottom: 92%;
-  opacity: 0.9;
-}
-
-a.index-link.chapter-html:hover,
-a.index-link.chapter-typo:hover,
-a.index-link.chapter-js:hover,
-a.index-link.chapter-git:hover,
-a.index-link.chapter-figma:hover {
-  opacity: 1;
-}
-
-a.index-link.chapter-html {
-  background-image: url(/img/covers/html-cover.jpg);
-}
-
-a.index-link.chapter-typo {
-  background-image: url(/img/covers/typo-cover.jpg);
-  padding-bottom: 95%;
-}
-
-a.index-link.chapter-js {
-  background-image: url(/img/covers/js-cover.jpg);
-}
-
-a.index-link.chapter-git {
-  background-image: url(/img/covers/git-cover.jpg);
-}
-
-a.index-link.chapter-figma {
-  background-image: url(/img/covers/figma-cover.jpg);
-}
-
-
-/* ==========================================================================
-   6. Navigation : menu principal
+   5. Navigation : menu principal
    ========================================================================== */
 
 .site-nav {
@@ -744,7 +551,7 @@ a.index-link.chapter-figma {
 
 
 /* ==========================================================================
-   7. Navigation : menu secondaire
+   6. Navigation : menu secondaire
    ==========================================================================
    Inclus deux fois (voir _includes/nav-second.html) :
    - grand écran : barre latérale à gauche, le menu du bas est masqué ;
@@ -895,7 +702,7 @@ a.index-link.chapter-figma {
 
 
 /* ==========================================================================
-   8. Cartes
+   7. Cartes
    ==========================================================================
    Un élément .cards donne la classe .card-list à la liste qui le suit
    (voir assets/js/coursweb.js).
@@ -933,7 +740,7 @@ a.index-link.chapter-figma {
 
 
 /* ==========================================================================
-   9. Boutons d'action (modifier, slideshow)
+   8. Boutons d'action (modifier, slideshow)
    ==========================================================================
    coursweb.js ajoute la classe .is-hidden tant que la page
    n'a pas défilé de plus de 200px.
@@ -1010,7 +817,7 @@ a.index-link.chapter-figma {
 
 
 /* ==========================================================================
-   10. Tableaux
+   9. Tableaux
    ========================================================================== */
 
 table,
@@ -1042,7 +849,7 @@ tr:nth-child(even) {
 
 
 /* ==========================================================================
-   11. Ajustements
+   10. Ajustements
    ========================================================================== */
 
 h1, h2, h3, h4, h5, h6 {
@@ -1210,11 +1017,6 @@ img + br + em {
   max-width: 100%;
 }
 
-.lettrine::first-letter {
-  font-size: 200%;
-  float: left;
-}
-
 @media screen and (max-width: 799px),
        screen and (max-height: 599px) {
   .page-content {
@@ -1286,7 +1088,7 @@ ul.task-list {
 
 
 /* ==========================================================================
-   12. Utilitaires
+   11. Utilitaires
    ========================================================================== */
 
 /* Galerie en ligne, utilisable dans les exemples de code */
@@ -1327,7 +1129,7 @@ ul.task-list {
 
 
 /* ==========================================================================
-   13. Coloration syntaxique (Rouge)
+   12. Coloration syntaxique (Rouge)
    ========================================================================== */
 
 .highlight {
@@ -1400,7 +1202,7 @@ ul.task-list {
 
 
 /* ==========================================================================
-   14. Impression
+   13. Impression
    ==========================================================================
    Certaines règles viennent de HTML5 Boilerplate.
 */

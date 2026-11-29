@@ -1,26 +1,83 @@
 /*
  * jk-theme : mode présentation (slideshow)
+ *
  * Transforme le contenu de la page en présentation Reveal.js.
  * JavaScript natif, sans dépendance. Chargé dans _includes/script.html
+ *
+ * Fonctionnement :
+ * - la présentation est construite dans un conteneur séparé, à partir
+ *   d'une copie du contenu : la page elle-même n'est pas modifiée ;
+ * - la feuille de style du site est désactivée (pas supprimée) ;
+ * - on quitte avec le bouton « Quitter » ou la touche Échap :
+ *   la page revient telle quelle, à la même position.
  */
 
 (function () {
 
-  var REVEAL = 'https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.1.0/';
+  var REVEAL = 'https://cdn.jsdelivr.net/npm/reveal.js@6.0.2/dist/';
+  var REVEAL_THEME = 'solarized';
 
   var trigger = document.getElementById('slideshow');
-  if (!trigger) return;
+  var source = document.getElementById('post-content');
+  if (!trigger || !source) return;
 
-  function addStylesheet(href) {
-    var link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = href;
-    document.head.appendChild(link);
+  var isEnglish = (document.documentElement.lang || '').indexOf('en') === 0;
+  var labels = {
+    exit: isEnglish ? 'Exit' : 'Quitter',
+    exitHint: isEnglish ? 'Exit the slideshow (Esc)' : 'Quitter la présentation (Échap)'
+  };
+
+  var state = null; // présentation en cours
+
+
+  // Chargement des ressources (une seule fois)
+  // ******************************************
+
+  var loaded = {};
+
+  function loadStylesheet(href) {
+    if (!loaded[href]) {
+      loaded[href] = new Promise(function (resolve, reject) {
+        var link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = href;
+        link.setAttribute('data-slideshow', '');
+        link.onload = function () { resolve(link); };
+        link.onerror = reject;
+        document.head.appendChild(link);
+      });
+    }
+    return loaded[href];
   }
 
-  function removeAll(selector) {
-    document.querySelectorAll(selector).forEach(function (el) { el.remove(); });
+  function loadScript(src) {
+    if (!loaded[src]) {
+      loaded[src] = new Promise(function (resolve, reject) {
+        var script = document.createElement('script');
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
+    return loaded[src];
   }
+
+  // Les feuilles de style de Reveal ne sont actives que pendant la présentation.
+  function setSlideshowStyles(enabled) {
+    document.querySelectorAll('link[data-slideshow]').forEach(function (link) {
+      link.disabled = !enabled;
+    });
+  }
+
+  function setThemeStyles(enabled) {
+    var theme = document.getElementById('jk-theme-css');
+    if (theme) theme.disabled = !enabled;
+  }
+
+
+  // Construction des diapositives
+  // *****************************
 
   function wrap(el, tagName) {
     var wrapper = document.createElement(tagName);
@@ -39,57 +96,130 @@
     el.parentNode.replaceChild(replacement, el);
   }
 
-  trigger.addEventListener('click', function (event) {
-    event.preventDefault();
-
-    document.documentElement.classList.add('is-slideshow');
-
-    // Remplacer les feuilles de style du site par celles de Reveal
-    removeAll('link[rel=stylesheet]');
-    addStylesheet(REVEAL + 'reveal.min.css');
-    addStylesheet(REVEAL + 'theme/solarized.min.css');
-    addStylesheet(REVEAL + 'plugin/highlight/zenburn.min.css');
-
-    var content = document.getElementById('post-content');
+  function buildSlides() {
+    var slides = document.createElement('div');
+    slides.className = 'slides';
 
     // Le titre de la page devient la première diapositive
     var title = document.querySelector('h1.post-title');
-    if (title) content.insertBefore(title.cloneNode(true), content.firstChild);
+    if (title) slides.appendChild(title.cloneNode(true));
 
-    // Retirer tout ce qui n'est pas le contenu
-    removeAll('.site-header, .secondary-menu, .site-footer, .post-header, #post-footer');
-    removeAll('#post-content > hr');
+    Array.prototype.forEach.call(source.childNodes, function (node) {
+      slides.appendChild(node.cloneNode(true));
+    });
+
+    // Pas d'id en double avec la page (masquée mais toujours présente)
+    slides.querySelectorAll('[id]').forEach(function (el) { el.removeAttribute('id'); });
+    // Pas d'ancres anchor-js dans les titres
+    slides.querySelectorAll('.anchorjs-link').forEach(function (el) { el.remove(); });
+
+    slides.querySelectorAll(':scope > hr').forEach(function (el) { el.remove(); });
 
     // Chaque bloc de premier niveau devient une diapositive
-    content.querySelectorAll(
+    slides.querySelectorAll(
       ':scope > div, :scope > p, :scope > figure, :scope > blockquote, ' +
       ':scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, ' +
       ':scope > iframe, :scope > table, :scope > pre'
     ).forEach(function (el) { wrap(el, 'section'); });
 
     // Listes : chaque élément devient une diapositive verticale
-    content.querySelectorAll(':scope > ul > li, :scope > ol > li')
+    slides.querySelectorAll(':scope > ul > li, :scope > ol > li')
       .forEach(function (li) { renameTag(li, 'section'); });
-    content.querySelectorAll(':scope > ul, :scope > ol')
+    slides.querySelectorAll(':scope > ul, :scope > ol')
       .forEach(function (list) { renameTag(list, 'section'); });
 
-    // Charger Reveal puis démarrer la présentation
-    var script = document.createElement('script');
-    script.src = REVEAL + 'reveal.min.js';
-    script.onload = function () {
-      Reveal.initialize({
+    // Ce qui reste hors d'une section (espaces, commentaires) est retiré
+    Array.prototype.slice.call(slides.childNodes).forEach(function (node) {
+      if (node.nodeName !== 'SECTION') node.remove();
+    });
+
+    return slides;
+  }
+
+
+  // Démarrer / quitter
+  // ******************
+
+  function start() {
+    if (state) return;
+    state = { scrollY: window.scrollY };
+    trigger.setAttribute('aria-busy', 'true');
+
+    Promise.all([
+      loadStylesheet(REVEAL + 'reveal.css'),
+      loadStylesheet(REVEAL + 'theme/' + REVEAL_THEME + '.css'),
+      loadStylesheet(trigger.getAttribute('data-slideshow-css')),
+      loadScript(REVEAL + 'reveal.js')
+    ]).then(function () {
+      trigger.removeAttribute('aria-busy');
+      setSlideshowStyles(true);
+      setThemeStyles(false);
+      document.documentElement.classList.add('is-slideshow');
+
+      var container = document.createElement('div');
+      container.className = 'reveal jk-slideshow';
+      container.appendChild(buildSlides());
+
+      var exitButton = document.createElement('button');
+      exitButton.type = 'button';
+      exitButton.className = 'jk-slideshow-exit';
+      exitButton.textContent = labels.exit;
+      exitButton.title = labels.exitHint;
+      exitButton.addEventListener('click', stop);
+
+      // Le bouton est dans le conteneur : le reste de <body> est masqué.
+      container.appendChild(exitButton);
+      document.body.appendChild(container);
+      window.scrollTo(0, 0);
+
+      var deck = new Reveal(container, {
         width: '90%',
         height: '100%',
         margin: 0.2,
         minScale: 0.5,
         maxScale: 1,
-        backgroundTransition: 'zoom'
+        backgroundTransition: 'zoom',
+        hash: false,
+        history: false,
+        // Échap quitte la présentation (la vue d'ensemble reste sur la touche O)
+        keyboard: { 27: stop }
       });
-      document.querySelectorAll('.reveal.center').forEach(function (el) {
-        el.style.height = '95vh';
+
+      state.deck = deck;
+      state.container = container;
+
+      return deck.initialize().then(function () {
+        container.style.height = '95vh';
       });
-    };
-    document.head.appendChild(script);
+    }).catch(function (error) {
+      // En cas d'échec (hors ligne…), on revient à la page.
+      console.error('Slideshow :', error);
+      trigger.removeAttribute('aria-busy');
+      stop();
+    });
+  }
+
+  function stop() {
+    if (!state) return;
+    var current = state;
+    state = null;
+
+    if (current.deck) {
+      try { current.deck.destroy(); } catch (e) { /* déjà détruite */ }
+    }
+    if (current.container) current.container.remove();
+
+    document.documentElement.classList.remove('is-slideshow');
+    setSlideshowStyles(false);
+    setThemeStyles(true);
+
+    window.scrollTo(0, current.scrollY || 0);
+    trigger.focus({ preventScroll: true });
+  }
+
+  trigger.addEventListener('click', function (event) {
+    event.preventDefault();
+    start();
   });
 
 })();

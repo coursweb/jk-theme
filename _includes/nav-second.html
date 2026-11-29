@@ -1,7 +1,12 @@
 {% comment %}
 
   Menu de deuxième niveau : toutes les pages en `layout: page`,
-  triées par le paramètre `order` (puis par nom de fichier).
+  triées par ordre alphabétique du nom de fichier (chemin complet,
+  sans tenir compte des majuscules). Pour fixer l'ordre, numéroter
+  les fichiers : 10-intro.md, 20-couleur.md, etc.
+
+  Ne pas trier par une propriété absente des pages (ex. `order`) :
+  le tri de Ruby n'est pas stable et l'ordre deviendrait aléatoire.
 
   Inclus deux fois :
   - dans header.html (barre latérale sur desktop, haut de page sur mobile)
@@ -17,7 +22,7 @@
   {% assign nav_id = "secondary-menu" %}
   {% assign nav_label = site.nav_second_label | default: "Pages du cours" %}
 {% endif %}
-{% assign allpages = site.pages | where: "layout", "page" | sort: "order" %}
+{% assign allpages = site.pages | where: "layout", "page" | sort_natural: "path" %}
 <nav id="{{ nav_id }}" class="secondary-menu" aria-label="{{ nav_label }}">
   <div class="second-menu">
     <ul>

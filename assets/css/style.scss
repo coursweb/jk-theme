@@ -65,32 +65,32 @@
      c'est-à-dire le réglage du système ou le thème choisi (voir plus bas). */
   color-scheme: light dark;
 
-  /* Thème sombre : fond prune (#58434e), juste assez sombre pour un
-     contraste de 7,1:1 avec le texte (niveau AAA des WCAG). */
+  /* Thème sombre : fond prune (#4e3c45), contraste de 8:1 avec le texte
+     (niveau AAA des WCAG : 7:1). */
   --color-text: light-dark(#111, #e4e4e4);
-  --color-background: light-dark(#fff, #58434e);
+  --color-background: light-dark(#fff, #4e3c45);
 
   --color-brand: #00d2b8;                          /* bleu-vert */
-  --color-brand-dark: light-dark(#008675, #9df5e8); /* liens, survols (7,2:1 en sombre) */
+  --color-brand-dark: light-dark(#008675, #9df5e8); /* liens, survols (8,1:1 en sombre) */
   --color-brand-fill: #008675;                     /* fond sous du texte blanc */
   --color-contrast: #f766ff;                       /* rose */
   --color-contrast-dark: #da00e6;
 
-  --color-grey: light-dark(#828282, #c1b4ba);      /* texte secondaire (4,5:1 en sombre) */
-  --color-grey-light: light-dark(#cfcfcf, #7a6470); /* bordures, filets */
-  --color-grey-dark: light-dark(#424242, #f0f0f0);  /* titres, gras (7,9:1 en sombre) */
-  --color-image-border: light-dark(#aaa, #7a6470);
+  --color-grey: light-dark(#828282, #c1b4ba);      /* texte secondaire (5,1:1 en sombre) */
+  --color-grey-light: light-dark(#cfcfcf, #705c67); /* bordures, filets */
+  --color-grey-dark: light-dark(#424242, #f0f0f0);  /* titres, gras (9:1 en sombre) */
+  --color-image-border: light-dark(#aaa, #705c67);
 
-  --color-code-background: light-dark(#f8f9f5, #33262d);
-  --color-quote-background: light-dark(#e7fff5, #4c3a43);
-  --color-table-stripe: light-dark(#f3f3f3, #503d47);
+  --color-code-background: light-dark(#f8f9f5, #291f24);
+  --color-quote-background: light-dark(#e7fff5, #42333a);
+  --color-table-stripe: light-dark(#f3f3f3, #46363e);
 
   /* Numéros du menu latéral (4,5:1 au moins) */
   --color-menu-number: light-dark(#767676, #c1b4ba);
 
   /* Menu secondaire sur petit écran */
-  --color-menu-band: light-dark(#828282, #4a3741);
-  --color-menu-button: light-dark(#545454, #3a2b33);
+  --color-menu-band: light-dark(#828282, #403038);
+  --color-menu-button: light-dark(#545454, #30242a);
 
   /* Coloration syntaxique */
   --code-comment: light-dark(#998, #8b949e);
@@ -1199,9 +1199,9 @@ pre > code {
 /* Échantillons des thèmes : couleurs fixes, quel que soit le thème actif */
 .swatch-light { background: #fff; color: #111; border-color: #cfcfcf; }
 .swatch-sepia { background: #f6efe1; color: #3b2f22; border-color: #dccfb6; }
-.swatch-dark  { background: #58434e; color: #e4e4e4; border-color: #7a6470; }
+.swatch-dark  { background: #4e3c45; color: #e4e4e4; border-color: #705c67; }
 .swatch-auto  {
-  background: linear-gradient(135deg, #fff 50%, #58434e 50%);
+  background: linear-gradient(135deg, #fff 50%, #4e3c45 50%);
   color: #828282;
   border-color: #cfcfcf;
 }

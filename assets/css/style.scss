@@ -85,6 +85,9 @@
   --color-quote-background: light-dark(#e7fff5, #4c3a43);
   --color-table-stripe: light-dark(#f3f3f3, #503d47);
 
+  /* Numéros du menu latéral (4,5:1 au moins) */
+  --color-menu-number: light-dark(#767676, #c1b4ba);
+
   /* Menu secondaire sur petit écran */
   --color-menu-band: light-dark(#828282, #4a3741);
   --color-menu-button: light-dark(#545454, #3a2b33);
@@ -127,6 +130,7 @@
   --color-code-background: #efe6d3;
   --color-quote-background: #ebe3c9;
   --color-table-stripe: #eee5d2;
+  --color-menu-number: #6f604c;
   --color-menu-band: #8a7a63;
   --color-menu-button: #5e503d;
 }
@@ -750,7 +754,7 @@ pre > code {
 
 .second-menu ul {
   padding-left: 1em;
-  color: var(--color-grey-light);
+  color: var(--color-menu-number);
   margin-left: -0.4em;
 }
 

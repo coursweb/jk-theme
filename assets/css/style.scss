@@ -39,8 +39,9 @@
 :root {
   /* Polices */
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji";
-  --font-base: var(--font-sans);
-  --font-title: var(--font-base);
+  --font-base: var(--font-sans);   /* interface : menus, navigation… */
+  --font-title: var(--font-base);  /* titres */
+  --font-text: var(--font-base);   /* texte des pages (.post-content) */
   --font-code: Monoist-Web, monospace;
 
   --font-size-base: 16px;
@@ -129,13 +130,15 @@
 }
 
 /* Polices et tailles du texte choisies dans le panneau « Affichage ».
-   Serif : Literata pour le texte, titres en sans serif.
-   Lisible : Atkinson Hyperlegible Next.
+   Serif : Literata pour le texte des pages seulement ; titres et menus
+   restent en sans serif.
+   Lisible : Atkinson Hyperlegible Next partout.
    Les deux sont hébergées avec le thème (voir section 2). */
 
 :root[data-font="serif"] {
-  --font-base: "Literata", Georgia, serif;
-  --font-title: var(--font-sans);
+  --font-text: "Literata", Georgia, serif;
+  /* Titres et menus : pour une police sans serif complémentaire,
+     la définir ici, par exemple : --font-base: "…", var(--font-sans); */
 }
 
 :root[data-font="legible"] {
@@ -560,6 +563,7 @@ pre > code {
 
 .post-content {
   margin-bottom: var(--spacing);
+  font-family: var(--font-text);
 }
 
 .post-content strong,

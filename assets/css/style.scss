@@ -466,7 +466,6 @@ pre > code {
 /* En-tête */
 
 .site-header {
-  padding-bottom: 12px;
   border-top: 5px solid var(--color-grey-dark);
   border-bottom: 1px solid var(--color-grey-light);
   min-height: 56px;
@@ -478,7 +477,7 @@ pre > code {
 .site-header .wrapper {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
+  align-items: center;
 }
 
 .site-title {
@@ -486,9 +485,7 @@ pre > code {
   font-weight: var(--font-weight-bold);
   font-family: var(--font-base); /* comme les menus (pas la police des titres) */
   line-height: 1;
-  margin-top: 12px;
   margin-right: 1em;
-  margin-bottom: 12px;
 }
 
 .site-title,
@@ -644,7 +641,7 @@ pre > code {
 
 .site-nav {
   line-height: 2em;
-  margin-top: 0.5em;
+  margin: 0.5em 0;
 }
 
 .site-nav .menu-icon {

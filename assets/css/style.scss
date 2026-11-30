@@ -49,6 +49,7 @@
   --font-size-code: 15px;
   --font-weight-base: 400;
   --font-weight-bold: 700;
+  --font-weight-title: 700;
   --line-height-base: 1.5;
 
   /* Espacements */
@@ -136,15 +137,16 @@
 }
 
 /* Polices et tailles du texte choisies dans le panneau « Affichage ».
-   Serif : Newsreader pour le texte des pages, Labrada pour les titres
-   (h1 à h6), Aleo pour les menus et la navigation.
+   Serif : Newsreader pour le texte des pages et les titres (h1 à h6,
+   en graisse 600), Aleo pour les menus et la navigation.
    Lisible : Inclusive Sans partout.
    Toutes sont hébergées avec le thème (voir section 2). */
 
 :root[data-font="serif"] {
   --font-base: "Aleo", Georgia, serif;
   --font-text: "Newsreader", Georgia, serif;
-  --font-title: "Labrada", Georgia, serif;
+  --font-title: var(--font-text);
+  --font-weight-title: 600;
 }
 
 :root[data-font="legible"] {
@@ -184,22 +186,7 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
-/* Labrada : titres du mode « Serif » du panneau « Affichage ».
-   Police variable (graisses 100 à 900), style normal seulement (l'italique
-   est rare dans les titres), sous-ensemble latin, licence OFL
-   (voir assets/fonts/OFL-labrada.txt).
-   Le navigateur ne la télécharge que si elle est utilisée. */
-
-@font-face {
-  font-family: "Labrada";
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-  src: url("../fonts/labrada.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-/* Newsreader : police « Serif » du panneau « Affichage » (texte courant).
+/* Newsreader : police « Serif » du panneau « Affichage » (texte et titres).
    Police variable (graisses 200 à 800), sous-ensemble latin, licence OFL
    (voir assets/fonts/OFL-newsreader.txt).
    Le navigateur ne la télécharge que si elle est utilisée. */
@@ -325,7 +312,7 @@ li > ol {
 /* Titres */
 
 h1, h2, h3, h4, h5, h6 {
-  font-weight: 700;
+  font-weight: var(--font-weight-title);
   font-family: var(--font-title);
 }
 
@@ -1142,6 +1129,7 @@ pre > code {
 .display-settings-header h2 {
   margin: 0;
   font-family: inherit;
+  font-weight: var(--font-weight-bold);
   font-size: 1.1rem;
   color: var(--color-text);
 }

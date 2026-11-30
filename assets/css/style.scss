@@ -848,7 +848,15 @@ pre > code {
     grid-column: 1 / -1;
   }
 
+  /* Le menu reste visible quand on fait défiler la page.
+     Un menu plus haut que l'écran défile de façon indépendante. */
   .secondary-menu {
+    position: sticky;
+    top: 0;
+    box-sizing: border-box; /* le padding compte dans les 100vh */
+    max-height: 100vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     background: var(--color-background);
     padding-top: 30px;
   }
@@ -1496,6 +1504,13 @@ img + br + em {
   .homepage .page-content {
     grid-column: 1 / -1;
     padding-left: 0;
+  }
+
+  /* Menu non collant : il recouvrirait le contenu pleine largeur */
+  .homepage .secondary-menu {
+    position: static;
+    max-height: none;
+    overflow-y: visible;
   }
 
   .homepage .wrapper {

@@ -437,14 +437,9 @@ pre > code {
   }
 }
 
-/* Clearfix (pour les éléments flottants) */
-
-.wrapper::after,
-.footer-col-wrapper::after,
-.second-menu::after {
-  content: "";
-  display: table;
-  clear: both;
+/* Contient les éléments flottants éventuels du contenu (images…) */
+.wrapper {
+  display: flow-root;
 }
 
 /* ==========================================================================
@@ -462,6 +457,13 @@ pre > code {
   position: relative;
 }
 
+/* Titre du site et menu principal côte à côte */
+.site-header .wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
 .site-title {
   font-size: 26px;
   font-weight: var(--font-weight-bold);
@@ -470,7 +472,6 @@ pre > code {
   margin-top: 12px;
   margin-right: 1em;
   margin-bottom: 12px;
-  float: left;
 }
 
 .site-title,
@@ -483,7 +484,6 @@ pre > code {
 .site-footer {
   border-top: 1px solid var(--color-grey-light);
   padding: var(--spacing) 0;
-  clear: left;
 }
 
 .footer-heading {
@@ -497,45 +497,34 @@ pre > code {
   margin-left: 0;
 }
 
+/* Trois colonnes, puis deux, puis une */
 .footer-col-wrapper {
+  display: grid;
+  grid-template-columns: 35% 20% 45%;
+  align-items: start;
   font-size: 15px;
   color: var(--color-grey);
   margin-left: calc(var(--spacing-half) * -1);
 }
 
 .footer-col {
-  float: left;
   margin-bottom: var(--spacing-half);
   padding-left: var(--spacing-half);
 }
 
-.footer-col-1 {
-  width: calc(35% - var(--spacing-half));
-}
-
-.footer-col-2 {
-  width: calc(20% - var(--spacing-half));
-}
-
-.footer-col-3 {
-  width: calc(45% - var(--spacing-half));
-}
-
 @media screen and (max-width: 800px) {
-  .footer-col-1,
-  .footer-col-2 {
-    width: calc(50% - var(--spacing-half));
+  .footer-col-wrapper {
+    grid-template-columns: 50% 50%;
   }
 
   .footer-col-3 {
-    width: calc(100% - var(--spacing-half));
+    grid-column: 1 / -1;
   }
 }
 
 @media screen and (max-width: 600px) {
-  .footer-col {
-    float: none;
-    width: calc(100% - var(--spacing-half));
+  .footer-col-wrapper {
+    display: block;
   }
 }
 
@@ -637,7 +626,6 @@ pre > code {
    ========================================================================== */
 
 .site-nav {
-  float: left;
   line-height: 2em;
   margin-top: 0.5em;
 }
@@ -677,7 +665,7 @@ pre > code {
 
   .site-nav .menu-icon {
     display: block;
-    float: right;
+    margin-left: auto; /* à droite */
     width: 36px;
     height: 26px;
     line-height: 0;
@@ -695,7 +683,6 @@ pre > code {
   }
 
   .site-nav .trigger {
-    clear: both;
     display: none;
   }
 
@@ -753,6 +740,9 @@ pre > code {
 }
 
 .second-menu ul {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 0;
   padding-left: 1em;
   color: var(--color-menu-number);
   margin-left: -0.4em;
@@ -760,7 +750,6 @@ pre > code {
 
 .second-menu li {
   list-style-type: none;
-  float: left;
 }
 
 .second-menu li::after {
@@ -833,9 +822,19 @@ pre > code {
 /* Grands écrans : barre latérale */
 
 @media screen and (min-width: 800px) and (min-height: 600px) {
+  /* Grille de la page : en-tête, menu latéral + contenu, pied de page */
+  body {
+    display: grid;
+    grid-template-columns: var(--sidebar-width) var(--main-width);
+    align-items: start;
+  }
+
+  .site-header,
+  .site-footer {
+    grid-column: 1 / -1;
+  }
+
   .secondary-menu {
-    width: var(--sidebar-width);
-    float: left;
     background: var(--color-background);
     padding-top: 30px;
   }
@@ -845,12 +844,13 @@ pre > code {
   }
 
   .second-menu ul {
+    display: block;
+    margin-bottom: var(--spacing-half);
     margin-left: var(--spacing);
   }
 
   .second-menu li {
     list-style-type: decimal;
-    float: none;
   }
 
   .second-menu li::after {
@@ -872,19 +872,10 @@ pre > code {
 
   .page-content {
     padding-top: var(--spacing);
-    float: right;
-    clear: none;
     padding-left: 0;
   }
 
-  .page-content,
   .site-footer {
-    width: var(--main-width);
-    max-width: 100%;
-  }
-
-  .site-footer {
-    clear: both;
     padding-left: var(--sidebar-width);
   }
 }
@@ -1486,8 +1477,9 @@ img + br + em {
 /* Page d'accueil : pleine largeur */
 
 @media screen and (min-width: 800px) {
+  /* Le contenu passe sous le menu, sur toute la largeur */
   .homepage .page-content {
-    width: 100%;
+    grid-column: 1 / -1;
     padding-left: 0;
   }
 

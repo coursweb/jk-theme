@@ -69,6 +69,8 @@ Le paramètre `permalink` est optionnel.
 
 Les pages apparaissent dans le menu selon l'ordre alphabétique des noms de fichiers (sans tenir compte des majuscules). Utilisez une numérotation dans les noms de fichiers pour déterminer l'ordre, par exemple : `10-typographie.md`, `20-webfonts.md`, `30-sources.md`, etc.
 
+Le même ordre est utilisé pour les liens « Précédent / Suivant » affichés en bas de chaque page. Pour les masquer sur une page, ajoutez `prev_next: false` dans son en-tête (front matter).
+
 ⚠️ **Important:** La page que vous utilisez comme page d'accueil devra avoir comme valeur `permalink: index.html`. Sans cela, votre page d'accueil affichera le contenu du README avec une mise en page cassée.
 
 Pour voir des exemples, vous pouvez consulter les différents dossiers sous https://github.com/coursweb
@@ -99,6 +101,7 @@ Les textes destinés aux lecteurs d'écran ont une valeur par défaut en frança
 skip_menu: Aller au menu secondaire          # lien d'évitement vers le menu
 nav_second_label: Pages du cours             # nom du menu des pages
 nav_second_label_bottom: Pages du cours (bas de page)
+nav_prev_next_label: Page précédente et suivante  # nom des liens Précédent / Suivant
 ```
 
 ## Bloquer l'indexation

@@ -1,0 +1,57 @@
+{% comment %}
+
+  Liens vers la page précédente et la page suivante, en bas de chaque page.
+
+  Même liste et même ordre que le menu secondaire (nav-second.html) :
+  pages en `layout: page` ayant un titre, triées par nom de fichier.
+
+  Options :
+  - `prev_next: false` dans l'en-tête d'une page masque ces liens ;
+  - `site.nav_prev_next_label` remplace le nom de la navigation
+    (lu par les lecteurs d'écran).
+
+{% endcomment %}
+{% unless page.prev_next == false %}
+{% assign lang_code = site.lang | default: "fr" | slice: 0, 2 | downcase %}
+{% if lang_code == "en" %}
+  {% assign label_prev = "Previous" %}
+  {% assign label_next = "Next" %}
+  {% assign nav_label = site.nav_prev_next_label | default: "Previous and next pages" %}
+{% else %}
+  {% assign label_prev = "Précédent" %}
+  {% assign label_next = "Suivant" %}
+  {% assign nav_label = site.nav_prev_next_label | default: "Page précédente et suivante" %}
+{% endif %}
+{% assign allpages = site.pages | where: "layout", "page" | sort_natural: "path" %}
+{% assign prev_page = nil %}
+{% assign next_page = nil %}
+{% assign found = false %}
+{% for node in allpages %}
+  {% unless node.title %}{% continue %}{% endunless %}
+  {% if found %}
+    {% assign next_page = node %}
+    {% break %}
+  {% endif %}
+  {% if node.url == page.url %}
+    {% assign found = true %}
+  {% else %}
+    {% assign prev_page = node %}
+  {% endif %}
+{% endfor %}
+{% if found %}{% if prev_page or next_page %}
+<nav class="nav-prev-next" aria-label="{{ nav_label }}">
+  {% if prev_page %}
+  <a class="nav-prev" rel="prev" href="{{ prev_page.url | relative_url }}">
+    <span class="nav-prev-next-label">{{ label_prev }}</span>
+    <span class="nav-prev-next-title">{{ prev_page.title }}</span>
+  </a>
+  {% endif %}
+  {% if next_page %}
+  <a class="nav-next" rel="next" href="{{ next_page.url | relative_url }}">
+    <span class="nav-prev-next-label">{{ label_next }}</span>
+    <span class="nav-prev-next-title">{{ next_page.title }}</span>
+  </a>
+  {% endif %}
+</nav>
+{% endif %}{% endif %}
+{% endunless %}

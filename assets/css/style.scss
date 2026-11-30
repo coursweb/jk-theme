@@ -763,6 +763,73 @@ pre > code {
 }
 
 
+/* Liens page précédente / suivante (_includes/nav-prev-next.html) */
+
+.nav-prev-next {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-half);
+  margin: calc(var(--spacing) * 2) 0 var(--spacing);
+  padding-top: var(--spacing);
+  border-top: 1px solid var(--color-grey-light);
+}
+
+.nav-prev-next a {
+  flex: 1 1 14em;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  padding: 0.75em 1em;
+  border: 1px solid var(--color-grey-light);
+  border-radius: 0.3em;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.nav-prev-next a:hover,
+.nav-prev-next a:focus-visible {
+  border-color: var(--color-brand-dark);
+}
+
+.nav-prev-next a:hover .nav-prev-next-title {
+  text-decoration: underline;
+}
+
+.nav-next {
+  text-align: right;
+}
+
+/* Seul, le lien « suivant » reste à droite */
+.nav-next:only-child {
+  margin-left: auto;
+  flex-grow: 0;
+}
+
+.nav-prev:only-child {
+  flex-grow: 0;
+}
+
+.nav-prev-next-label {
+  font-size: var(--font-size-small);
+  color: var(--color-grey-dark);
+}
+
+.nav-prev .nav-prev-next-label::before {
+  content: "\2190\00a0";
+  content: "\2190\00a0" / "";
+}
+
+.nav-next .nav-prev-next-label::after {
+  content: "\00a0\2192";
+  content: "\00a0\2192" / "";
+}
+
+.nav-prev-next-title {
+  font-weight: var(--font-weight-bold);
+  color: var(--color-brand-dark);
+}
+
+
 /* ==========================================================================
    7. Cartes
    ==========================================================================
@@ -1303,6 +1370,7 @@ ul.task-list {
   /* Éléments masqués à l'impression */
   .site-nav,
   .secondary-menu,
+  .nav-prev-next,
   .site-footer,
   #post-footer,
   .edit-link,

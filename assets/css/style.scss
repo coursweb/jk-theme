@@ -73,9 +73,10 @@
 
   --color-brand: #00d2b8;                          /* bleu-vert */
   --color-brand-dark: light-dark(#007d6e, #9df5e8); /* liens, survols (AA sur tous les fonds clairs, 8,1:1 en sombre) */
-  --color-brand-fill: #008675;                     /* fond sous du texte blanc */
-  --color-contrast: #f766ff;                       /* rose */
-  --color-contrast-dark: #da00e6;
+  /* Fonds sous du texte blanc (4,5:1 au moins, 7:1 en sombre) :
+     bouton actif, en-têtes de tableaux, cartes… et survol */
+  --color-fill-brand: light-dark(#007d6e, #005f53);    /* bleu-vert */
+  --color-fill-contrast: light-dark(#c400d0, #9a00a3); /* rose */
 
   --color-grey: light-dark(#828282, #c1b4ba);      /* texte secondaire (5,1:1 en sombre) */
   --color-grey-light: light-dark(#cfcfcf, #705c67); /* bordures, filets */
@@ -92,9 +93,6 @@
   /* Menu secondaire sur petit écran */
   --color-menu-band: light-dark(#828282, #403038);
   --color-menu-button: light-dark(#545454, #30242a);
-  /* Bouton actif et survol, avec texte blanc (7:1 au moins en sombre) */
-  --color-menu-active: light-dark(var(--color-brand), #005f53);
-  --color-menu-hover: light-dark(var(--color-contrast), #9a00a3);
 
   /* Coloration syntaxique */
   --code-comment: light-dark(#998, #8b949e);
@@ -734,11 +732,11 @@ pre > code {
   }
 
   .site-nav .page-link.active {
-    background-color: var(--color-brand);
+    background-color: var(--color-fill-brand);
   }
 
   .site-nav .page-link:hover {
-    background-color: var(--color-contrast-dark);
+    background-color: var(--color-fill-contrast);
   }
 }
 
@@ -822,12 +820,12 @@ pre > code {
   }
 
   .second-menu a.active {
-    background-color: var(--color-menu-active);
+    background-color: var(--color-fill-brand);
     color: #fff;
   }
 
   .second-menu a:hover {
-    background-color: var(--color-menu-hover);
+    background-color: var(--color-fill-contrast);
     text-decoration: none;
   }
 
@@ -994,8 +992,8 @@ pre > code {
     display: block;
     border: 0 solid var(--color-brand);
     padding: 0.8em 1em;
-    background: linear-gradient(135deg, var(--color-brand-fill), #003932);
-    color: #c6d2c8;
+    background: linear-gradient(135deg, var(--color-fill-brand), #003932);
+    color: #eef4f0;
   }
 
   .card-list li a {
@@ -1058,7 +1056,7 @@ pre > code {
 
 .page-tool:hover {
   color: #fff;
-  background-color: var(--color-brand-fill);
+  background-color: var(--color-fill-brand);
   text-decoration: none;
 }
 
@@ -1305,7 +1303,7 @@ table {
 th {
   font-weight: normal;
   color: white;
-  background-color: var(--color-brand);
+  background-color: var(--color-fill-brand);
 }
 
 th,

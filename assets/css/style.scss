@@ -871,76 +871,85 @@ pre > code {
 /* ==========================================================================
    8. Boutons d'action (modifier, slideshow)
    ==========================================================================
-   coursweb.js ajoute la classe .is-hidden tant que la page
-   n'a pas défilé de plus de 200px.
+   Pastille fixée en bas à droite (voir _includes/page-tools.html).
+   Le nom de chaque bouton apparaît à sa gauche au survol ou au focus.
 */
 
-@media screen and (min-width: 601px) {
-  .post-content {
-    padding-right: 5em; /* place pour les boutons */
-  }
+.page-tools {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 10;
+}
 
-  .source {
-    display: block;
-    position: fixed;
-    top: calc(50vh - 3.5rem);
-    right: 2rem;
-    width: 3rem;
-    height: 7rem;
-    transition: opacity 0.4s, visibility 0.4s;
-  }
+.page-tools ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0.25rem;
+  list-style: none;
+  background-color: var(--color-background);
+  border: 1px solid var(--color-grey-light);
+  border-radius: 2rem;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
 
-  .source.is-hidden {
-    opacity: 0;
-    visibility: hidden;
-  }
+.page-tool {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-brand-dark);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+}
 
-  .source li {
-    list-style: none;
-  }
+.page-tool:hover {
+  color: #fff;
+  background-color: var(--color-brand-dark);
+  text-decoration: none;
+}
 
-  /* Filet vertical derrière les boutons */
-  .source::before {
-    display: block;
-    position: fixed;
-    top: 0;
-    right: 3.5rem;
-    height: 100vh;
-    width: 1px;
-    background-color: var(--color-brand);
-    content: "";
-    z-index: 1;
-  }
+.page-tool:focus-visible {
+  outline: 3px solid var(--color-brand-dark);
+  outline-offset: 2px;
+}
 
-  .edit-link,
-  .slideshow-link {
-    position: absolute;
-    z-index: 2;
-    top: 0;
-    right: 0;
-    border-radius: 50%;
-    width: 3rem;
-    height: 3rem;
-    font: 0/0 a;
-    text-shadow: none;
-    color: transparent;
-    background-color: var(--color-brand);
-    background-size: 100%;
-    transition: background-color 0.3s ease-in-out;
-  }
+/* Nom du bouton : lu par les lecteurs d'écran, affiché au survol */
+.page-tool-label {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.75rem);
+  padding: 0.2em 0.6em;
+  border-radius: 3px;
+  background-color: var(--color-text);
+  color: var(--color-background);
+  font-size: var(--font-size-small);
+  line-height: 1.4;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
 
-  .edit-link {
-    background-image: url("../img/edit-link-2.png");
-  }
+.page-tool:hover .page-tool-label,
+.page-tool:focus-visible .page-tool-label {
+  opacity: 1;
+}
 
-  .slideshow-link {
-    top: 4rem;
-    background-image: url("../img/slideshow-link-2.png");
-  }
-
-  .edit-link:hover,
-  .slideshow-link:hover {
-    background-color: var(--color-brand-dark);
+/* Petit écran : pas de présentation */
+@media screen and (max-width: 600px) {
+  .page-tools-slideshow {
+    display: none;
   }
 }
 
@@ -1372,9 +1381,7 @@ ul.task-list {
   .secondary-menu,
   .nav-prev-next,
   .site-footer,
-  #post-footer,
-  .edit-link,
-  .slideshow-link,
+  .page-tools,
   .code-copy {
     display: none;
   }

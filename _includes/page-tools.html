@@ -1,0 +1,38 @@
+{% comment %}
+
+  Boutons d'action de la page, regroupés dans une pastille fixée
+  en bas à droite de l'écran (voir style.css, section « Boutons d'action »).
+
+  - modifier la page sur GitHub ;
+  - lancer la présentation (assets/js/slideshow.js, grand écran seulement).
+
+  Chaque bouton n'affiche qu'une icône ; son nom est dans un <span>
+  lu par les lecteurs d'écran et affiché au survol ou au focus.
+
+{% endcomment %}
+{% assign lang_code = site.lang | default: "fr" | slice: 0, 2 | downcase %}
+{% if lang_code == "en" %}
+  {% assign tools_label = "Page tools" %}
+  {% assign edit_label = "Edit this page on GitHub" %}
+  {% assign slideshow_label = "Slideshow" %}
+{% else %}
+  {% assign tools_label = "Outils de la page" %}
+  {% assign edit_label = "Modifier cette page sur GitHub" %}
+  {% assign slideshow_label = "Présentation" %}
+{% endif %}
+<aside class="page-tools" aria-label="{{ tools_label }}">
+  <ul>
+    <li>
+      <a class="page-tool" href="{{ site.github.repository_url }}/edit/{{ site.github.source.branch }}/{{ page.path }}">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L18.5 9.5a2.83 2.83 0 0 0-4-4L4 16v4"/><path d="M13.5 6.5l4 4"/></svg>
+        <span class="page-tool-label">{{ edit_label }}</span>
+      </a>
+    </li>
+    <li class="page-tools-slideshow">
+      <a id="slideshow" class="page-tool" href="#" role="button" data-slideshow-css="{{ '/assets/css/slideshow.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18"/><path d="M4 4v10a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4"/><path d="M12 16v4"/><path d="M9 20h6"/><path d="M8 12l3-3 2 2 3-3"/></svg>
+        <span class="page-tool-label">{{ slideshow_label }}</span>
+      </a>
+    </li>
+  </ul>
+</aside>

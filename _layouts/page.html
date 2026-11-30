@@ -13,14 +13,6 @@ layout: default
 
   {% include nav-prev-next.html %}
   
-  <footer id="post-footer">
-    <ul class="source">
-
-      <li><a class="edit-link" href="{{ site.github.repository_url }}/edit/{{ site.github.source.branch }}/{{ page.path }}">modifier cette page sur GitHub</a></li>
-
-      <li><a id="slideshow" class="slideshow-link" href="#" role="button" data-slideshow-css="{{ '/assets/css/slideshow.css' | relative_url }}?v={{ site.time | date: '%s' }}">slideshow</a></li>
-
-    </ul>
-  </footer>
+  {% include page-tools.html %}
 
 </article>

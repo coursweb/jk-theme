@@ -289,23 +289,4 @@
     box.removeAttribute('disabled');
   });
 
-
-  // Boutons d'action (modifier / slideshow) visibles après défilement
-  // *****************************************************************
-  // L'effet n'est visible que sur grand écran (voir style.css, section « Boutons d'action »).
-
-  var source = document.querySelector('.source');
-
-  if (source) {
-    var ticking = false;
-    window.addEventListener('scroll', function () {
-      if (ticking) return;
-      ticking = true;
-      window.requestAnimationFrame(function () {
-        source.classList.toggle('is-hidden', window.scrollY <= 200);
-        ticking = false;
-      });
-    }, { passive: true });
-  }
-
 })();

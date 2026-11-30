@@ -909,6 +909,7 @@ pre > code {
   padding: 0.75em 1em;
   border: 1px solid var(--color-grey-light);
   border-radius: 0.3em;
+  background-color: light-dark(#00000008, #ffffff0a); /* fond très léger */
   color: var(--color-text);
   text-decoration: none;
 }

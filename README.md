@@ -93,6 +93,18 @@ footer_col_2: <ul class="social-media-list"><li><a href="https://github.com/gith
 footer_col_3: Un cours sur diverses procédures pour gérer un serveur web.
 ```
 
+## Boutons de la page et réglages d'affichage
+
+Chaque page affiche, en bas à droite, une pastille avec trois boutons :
+
+- **modifier** la page sur GitHub ;
+- lancer la **présentation** (slideshow, sur grand écran seulement) ;
+- **Aa** : ouvre le panneau « Affichage », pour choisir le thème de couleurs (auto, clair, sépia, sombre), la police (sans serif, serif, lisible) et la taille du texte.
+
+Par défaut, le thème suit le réglage clair / sombre du système. Les choix des visiteurs sont mémorisés dans leur navigateur et valent pour tous les cours publiés sur le même domaine.
+
+Les libellés de la pastille et du panneau sont en français, ou en anglais si `lang` commence par `en` dans `_config.yml`.
+
 ## Libellés d'accessibilité
 
 Les textes destinés aux lecteurs d'écran ont une valeur par défaut en français. On peut les remplacer dans `_config.yml` :

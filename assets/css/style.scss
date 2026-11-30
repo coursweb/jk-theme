@@ -92,6 +92,9 @@
   /* Menu secondaire sur petit écran */
   --color-menu-band: light-dark(#828282, #403038);
   --color-menu-button: light-dark(#545454, #30242a);
+  /* Bouton actif et survol, avec texte blanc (7:1 au moins en sombre) */
+  --color-menu-active: light-dark(var(--color-brand), #005f53);
+  --color-menu-hover: light-dark(var(--color-contrast), #9a00a3);
 
   /* Coloration syntaxique */
   --code-comment: light-dark(#998, #8b949e);
@@ -819,12 +822,12 @@ pre > code {
   }
 
   .second-menu a.active {
-    background-color: var(--color-brand);
+    background-color: var(--color-menu-active);
     color: #fff;
   }
 
   .second-menu a:hover {
-    background-color: var(--color-contrast);
+    background-color: var(--color-menu-hover);
     text-decoration: none;
   }
 

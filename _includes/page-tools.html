@@ -4,7 +4,8 @@
   en bas à droite de l'écran (voir style.css, section « Boutons d'action »).
 
   - modifier la page sur GitHub ;
-  - lancer la présentation (assets/js/slideshow.js, grand écran seulement).
+  - lancer la présentation (assets/js/slideshow.js, grand écran seulement) ;
+  - ouvrir le panneau « Affichage » (display-settings.html).
 
   Chaque bouton n'affiche qu'une icône ; son nom est dans un <span>
   lu par les lecteurs d'écran et affiché au survol ou au focus.
@@ -15,10 +16,12 @@
   {% assign tools_label = "Page tools" %}
   {% assign edit_label = "Edit this page on GitHub" %}
   {% assign slideshow_label = "Slideshow" %}
+  {% assign display_label = "Display settings" %}
 {% else %}
   {% assign tools_label = "Outils de la page" %}
   {% assign edit_label = "Modifier cette page sur GitHub" %}
   {% assign slideshow_label = "Présentation" %}
+  {% assign display_label = "Réglages d'affichage" %}
 {% endif %}
 <aside class="page-tools" aria-label="{{ tools_label }}">
   <ul>
@@ -34,5 +37,12 @@
         <span class="page-tool-label">{{ slideshow_label }}</span>
       </a>
     </li>
+    <li>
+      <button type="button" id="display-settings-button" class="page-tool" aria-haspopup="dialog" aria-controls="display-settings" aria-expanded="false">
+        <span class="page-tool-aa" aria-hidden="true">Aa</span>
+        <span class="page-tool-label">{{ display_label }}</span>
+      </button>
+    </li>
   </ul>
 </aside>
+{% include display-settings.html %}

@@ -1,0 +1,78 @@
+{% comment %}
+
+  Panneau « Affichage » : thème de couleurs, police, taille du texte.
+  Ouvert par le bouton « Aa » de la pastille (page-tools.html),
+  géré par assets/js/display.js. Les choix sont mémorisés dans le
+  navigateur et appliqués avant l'affichage (voir head.html).
+
+{% endcomment %}
+{% assign lang_code = site.lang | default: "fr" | slice: 0, 2 | downcase %}
+{% if lang_code == "en" %}
+  {% assign t_title = "Display" %}
+  {% assign t_close = "Close" %}
+  {% assign t_theme = "Theme" %}
+  {% assign t_auto = "Auto" %}
+  {% assign t_light = "Light" %}
+  {% assign t_sepia = "Sepia" %}
+  {% assign t_dark = "Dark" %}
+  {% assign t_font = "Font" %}
+  {% assign t_sans = "Sans serif" %}
+  {% assign t_serif = "Serif" %}
+  {% assign t_legible = "Legible" %}
+  {% assign t_size = "Text size" %}
+  {% assign t_sizes = "Small|Normal|Large|Larger|Largest" %}
+  {% assign t_reset = "Reset" %}
+{% else %}
+  {% assign t_title = "Affichage" %}
+  {% assign t_close = "Fermer" %}
+  {% assign t_theme = "Thème" %}
+  {% assign t_auto = "Auto" %}
+  {% assign t_light = "Clair" %}
+  {% assign t_sepia = "Sépia" %}
+  {% assign t_dark = "Sombre" %}
+  {% assign t_font = "Police" %}
+  {% assign t_sans = "Sans serif" %}
+  {% assign t_serif = "Serif" %}
+  {% assign t_legible = "Lisible" %}
+  {% assign t_size = "Taille du texte" %}
+  {% assign t_sizes = "Petite|Normale|Grande|Très grande|Maximale" %}
+  {% assign t_reset = "Réinitialiser" %}
+{% endif %}
+<dialog id="display-settings" class="display-settings" aria-labelledby="display-settings-title">
+  <form method="dialog" class="display-settings-form">
+
+    <div class="display-settings-header">
+      <h2 id="display-settings-title">{{ t_title }}</h2>
+      <button class="display-settings-close" value="close" aria-label="{{ t_close }}">
+        <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18"/><path d="M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <fieldset class="display-choices display-themes">
+      <legend>{{ t_theme }}</legend>
+      <label class="display-choice"><input type="radio" name="theme" value="auto" checked><span class="display-swatch swatch-auto" aria-hidden="true">Aa</span>{{ t_auto }}</label>
+      <label class="display-choice"><input type="radio" name="theme" value="light"><span class="display-swatch swatch-light" aria-hidden="true">Aa</span>{{ t_light }}</label>
+      <label class="display-choice"><input type="radio" name="theme" value="sepia"><span class="display-swatch swatch-sepia" aria-hidden="true">Aa</span>{{ t_sepia }}</label>
+      <label class="display-choice"><input type="radio" name="theme" value="dark"><span class="display-swatch swatch-dark" aria-hidden="true">Aa</span>{{ t_dark }}</label>
+    </fieldset>
+
+    <fieldset class="display-choices display-fonts">
+      <legend>{{ t_font }}</legend>
+      <label class="display-choice font-sans"><input type="radio" name="font" value="sans" checked><span class="display-swatch" aria-hidden="true">Aa</span>{{ t_sans }}</label>
+      <label class="display-choice font-serif"><input type="radio" name="font" value="serif"><span class="display-swatch" aria-hidden="true">Aa</span>{{ t_serif }}</label>
+      <label class="display-choice font-legible"><input type="radio" name="font" value="legible"><span class="display-swatch" aria-hidden="true">Aa</span>{{ t_legible }}</label>
+    </fieldset>
+
+    <div class="display-size">
+      <label for="display-size">{{ t_size }}</label>
+      <div class="display-size-control">
+        <span class="display-size-small" aria-hidden="true">A</span>
+        <input type="range" id="display-size" name="size" min="0" max="4" step="1" value="1" data-labels="{{ t_sizes }}">
+        <span class="display-size-large" aria-hidden="true">A</span>
+      </div>
+    </div>
+
+    <button type="button" class="display-reset">{{ t_reset }}</button>
+
+  </form>
+</dialog>

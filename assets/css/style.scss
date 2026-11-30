@@ -17,7 +17,7 @@
  *  5. Navigation : menu principal
  *  6. Navigation : menu secondaire
  *  7. Cartes
- *  8. Boutons d'action (modifier, slideshow)
+ *  8. Boutons d'action (modifier, slideshow, affichage)
  *  9. Tableaux
  * 10. Ajustements (figures, visionneuse, notes, accessibilité…)
  * 11. Utilitaires
@@ -126,6 +126,22 @@
   --color-menu-band: #8a7a63;
   --color-menu-button: #5e503d;
 }
+
+/* Polices et tailles du texte choisies dans le panneau « Affichage ».
+   Polices système : rien à télécharger. */
+
+:root[data-font="serif"] {
+  --font-base: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+
+:root[data-font="legible"] {
+  --font-base: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif;
+}
+
+:root[data-size="0"] { --font-size-base: 14px; --font-size-code: 13px; }
+:root[data-size="2"] { --font-size-base: 18px; --font-size-code: 16px; }
+:root[data-size="3"] { --font-size-base: 20px; --font-size-code: 18px; }
+:root[data-size="4"] { --font-size-base: 22px; --font-size-code: 19px; }
 
 
 /* ==========================================================================
@@ -920,7 +936,7 @@ pre > code {
 
 
 /* ==========================================================================
-   8. Boutons d'action (modifier, slideshow)
+   8. Boutons d'action (modifier, slideshow, affichage)
    ==========================================================================
    Pastille fixée en bas à droite (voir _includes/page-tools.html).
    Le nom de chaque bouton apparaît à sa gauche au survol ou au focus.
@@ -997,10 +1013,198 @@ pre > code {
   opacity: 1;
 }
 
-/* Petit écran : pas de présentation */
+.page-tool-aa {
+  font-family: Georgia, serif;
+  font-size: 1.05rem;
+  font-weight: var(--font-weight-bold);
+  line-height: 1;
+}
+
+/* Panneau « Affichage » (_includes/display-settings.html) */
+
+.display-settings {
+  position: fixed;
+  inset: auto 4.5rem 1rem auto; /* à gauche de la pastille */
+  width: min(22rem, calc(100vw - 6rem));
+  max-height: calc(100vh - 2rem);
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--color-grey-light);
+  border-radius: 0.6rem;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  /* Police fixe : le panneau ne change pas pendant qu'on choisit */
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* Fond transparent : on voit le résultat des réglages en direct */
+.display-settings::backdrop {
+  background: transparent;
+}
+
+.display-settings-form {
+  padding: 1rem 1.1rem 1.1rem;
+}
+
+.display-settings-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.display-settings-header h2 {
+  margin: 0;
+  font-family: inherit;
+  font-size: 1.1rem;
+  color: var(--color-text);
+}
+
+.display-settings-close {
+  display: flex;
+  padding: 0.25rem;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-grey);
+  cursor: pointer;
+}
+
+.display-settings-close:hover {
+  color: var(--color-text);
+}
+
+.display-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(4.2rem, 1fr));
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  border: 0;
+}
+
+.display-choices legend,
+.display-size label {
+  display: block;
+  margin-bottom: 0.4rem;
+  padding: 0;
+  font-size: var(--font-size-small);
+  color: var(--color-grey-dark);
+}
+
+.display-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* Bouton radio masqué : c'est l'échantillon qui le représente */
+.display-choice input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.display-swatch {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 2.6rem;
+  border: 1px solid var(--color-grey-light);
+  border-radius: 0.4rem;
+  font-size: 1.15rem;
+  color: var(--color-text);
+  background-color: var(--color-background);
+}
+
+.display-choice input:checked + .display-swatch {
+  border-color: var(--color-brand-dark);
+  box-shadow: 0 0 0 2px var(--color-brand-dark);
+}
+
+.display-choice input:focus-visible + .display-swatch {
+  outline: 3px solid var(--color-brand-dark);
+  outline-offset: 3px;
+}
+
+/* Échantillons des thèmes : couleurs fixes, quel que soit le thème actif */
+.swatch-light { background: #fff; color: #111; border-color: #cfcfcf; }
+.swatch-sepia { background: #f6efe1; color: #3b2f22; border-color: #dccfb6; }
+.swatch-dark  { background: #16181a; color: #e4e4e4; border-color: #3c4044; }
+.swatch-auto  {
+  background: linear-gradient(135deg, #fff 50%, #16181a 50%);
+  color: #828282;
+  border-color: #cfcfcf;
+}
+
+/* Échantillons des polices */
+.font-sans .display-swatch { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+.font-serif .display-swatch { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif; }
+.font-legible .display-swatch { font-family: "Atkinson Hyperlegible Next", "Atkinson Hyperlegible", Verdana, Tahoma, sans-serif; }
+
+.display-size {
+  margin-bottom: 1rem;
+}
+
+.display-size-control {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.display-size-control input {
+  flex: 1;
+  accent-color: var(--color-brand-dark);
+}
+
+.display-size-small {
+  font-size: 0.8rem;
+}
+
+.display-size-large {
+  font-size: 1.35rem;
+}
+
+.display-reset {
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--color-grey-light);
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--font-size-small);
+  cursor: pointer;
+}
+
+.display-reset:hover {
+  border-color: var(--color-grey);
+}
+
+.display-settings-close:focus-visible,
+.display-reset:focus-visible,
+.display-size-control input:focus-visible {
+  outline: 3px solid var(--color-brand-dark);
+  outline-offset: 2px;
+}
+
+/* Petit écran : pas de présentation, panneau au-dessus de la pastille */
 @media screen and (max-width: 600px) {
   .page-tools-slideshow {
     display: none;
+  }
+
+  .display-settings {
+    inset: auto 0.5rem 0.5rem 0.5rem;
+    width: auto;
   }
 }
 

@@ -10,6 +10,24 @@
   <meta name="description"
     content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
   {% include favicon.html %}
+  <meta name="color-scheme" content="light dark">
+  {% comment %}
+    Réglages d'affichage appliqués avant le rendu, pour éviter un flash
+    de la mauvaise couleur (voir assets/js/display.js).
+    Pas de commentaire // dans ce script : la mise en page « compress »
+    retire les retours à la ligne.
+  {% endcomment %}
+  <script>
+    (function () {
+      try {
+        var s = JSON.parse(localStorage.getItem('jk-theme-display')) || {};
+        var ok = { theme: /^(light|sepia|dark)$/, font: /^(serif|legible)$/, size: /^[0234]$/ };
+        for (var k in ok) {
+          if (ok[k].test(s[k])) document.documentElement.setAttribute('data-' + k, s[k]);
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" id="jk-theme-css" href="{{ '/assets/css/style.css?v='  
   | append: site.github.build_revision
   | relative_url

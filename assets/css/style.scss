@@ -594,6 +594,7 @@ pre > code {
 .footer-meta a {
   color: inherit;
   text-decoration: underline;
+  white-space: nowrap; /* « jk-theme » ne se coupe pas au trait d'union */
 }
 
 .footer-meta code {
@@ -1102,8 +1103,35 @@ pre > code {
     padding-left: 0;
   }
 
+  /* Pied de page sur les colonnes de la page : les informations de
+     publication à gauche, sous le menu latéral */
   .site-footer {
-    padding-left: var(--sidebar-width);
+    display: grid;
+    grid-template-columns: var(--sidebar-width) var(--main-width);
+    align-items: start;
+  }
+
+  .site-footer > .wrapper {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .site-footer > .footer-meta {
+    grid-column: 1;
+    grid-row: 1;
+    max-width: none;
+    margin: 0;
+    padding: 0 var(--spacing-half) 0 var(--spacing); /* aligné sur le menu */
+    border-top: 0;
+  }
+
+  /* Colonne étroite : un élément par ligne, sans séparateur */
+  .footer-meta-list span {
+    display: block;
+  }
+
+  .footer-meta-list span + span::before {
+    content: none;
   }
 }
 

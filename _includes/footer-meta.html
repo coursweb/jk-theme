@@ -1,6 +1,7 @@
 {% comment %}
 
-  Informations de publication, en bas du pied de page (footer.html) :
+  Informations de publication, dans le pied de page (footer.html) :
+  en bas sur petit écran, à gauche sous le menu latéral sur grand écran.
   - date et heure de génération du site (site.time) ;
   - commit publié et lien vers l'historique de la page sur GitHub ;
   - contributeurs du dépôt (avec leur avatar GitHub) et nombre de
@@ -48,7 +49,7 @@
   {% capture t_made %}Réalisé avec <a href="https://jekyllrb.com/">Jekyll</a> {{ jekyll.version }} et le thème <a href="https://github.com/coursweb/jk-theme">jk-theme</a>.{% endcapture %}
 {% endif %}
 
-<div class="footer-meta">
+<div class="wrapper footer-meta">
   <p class="footer-meta-list">
     <span>{{ t_built }} <time datetime="{{ site.time | date_to_xmlschema }}">{{ built }}</time></span>
     {% if gh.repository_url and gh.build_revision %}

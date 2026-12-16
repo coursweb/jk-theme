@@ -578,6 +578,49 @@ pre > code {
   padding-left: var(--spacing-half);
 }
 
+/* Menu principal repris dans le pied de page (_includes/footer-nav.html) */
+.footer-nav {
+  margin: var(--spacing-half) 0;
+}
+
+.footer-nav-title {
+  margin: 0 0 0.5em;
+  font-size: var(--font-size-small);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-grey-dark);
+}
+
+.footer-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em;
+  margin: 0;
+  list-style: none;
+}
+
+.footer-nav a {
+  display: block;
+  padding: 0.25em 0.7em;
+  border: 1px solid var(--color-grey-light);
+  border-radius: 0.3em;
+  background-color: light-dark(#00000008, #ffffff0a);
+  color: var(--color-text);
+  font-size: var(--font-size-small);
+  text-decoration: none;
+}
+
+.footer-nav a:hover,
+.footer-nav a:focus-visible {
+  border-color: var(--color-brand-dark);
+}
+
+/* Le cours actuel */
+.footer-nav a[aria-current] {
+  border-color: var(--color-fill-brand);
+  background-color: var(--color-fill-brand);
+  color: #fff;
+}
+
 /* Informations de publication (_includes/footer-meta.html) */
 .footer-meta {
   margin-top: var(--spacing-half);

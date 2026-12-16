@@ -1,0 +1,27 @@
+{% comment %}
+
+  Liens du menu principal (site.chapters, voir nav-primary.html),
+  repris dans le pied de page : on y trouve les autres cours sans
+  remonter en haut de la page.
+
+  Option : `nav_footer_label` dans _config.yml change le nom de cette
+  navigation (affiché et lu par les lecteurs d'écran).
+
+{% endcomment %}
+{% if site.chapters.size > 0 %}
+{% assign lang_code = site.lang | default: "fr" | slice: 0, 2 | downcase %}
+{% if lang_code == "en" %}
+  {% assign nav_label = site.nav_footer_label | default: "All courses" %}
+{% else %}
+  {% assign nav_label = site.nav_footer_label | default: "Tous les cours" %}
+{% endif %}
+{% assign page_url_this = site.url | append: site.baseurl | append: "/" %}
+<nav class="footer-nav" aria-labelledby="footer-nav-title">
+  <h3 id="footer-nav-title" class="footer-nav-title">{{ nav_label }}</h3>
+  <ul>
+    {% for chapter in site.chapters %}
+    <li><a href="{{ chapter.url }}"{% if chapter.url == page_url_this %} aria-current="true"{% endif %}>{{ chapter.title }}</a></li>
+    {% endfor %}
+  </ul>
+</nav>
+{% endif %}

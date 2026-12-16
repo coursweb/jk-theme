@@ -93,9 +93,11 @@ footer_col_2: <ul class="social-media-list"><li><a href="https://github.com/gith
 footer_col_3: Un cours sur diverses procédures pour gérer un serveur web.
 ```
 
+Sous les colonnes, les liens du menu principal (`chapters`) sont repris sous le titre « Tous les cours » (modifiable avec `nav_footer_label`).
+
 ### Informations de publication
 
-Sous les trois colonnes, une ligne discrète indique :
+Plus bas, une ligne discrète (à gauche sous le menu à partir de 1400px de large) indique :
 
 - la date et l'heure de génération de la page ;
 - la version publiée (le commit) et un lien vers l'historique de la page sur GitHub, qui montre aussi qui l'a modifiée ;
@@ -133,6 +135,7 @@ skip_menu: Aller au menu secondaire          # lien d'évitement vers le menu
 nav_second_label: Pages du cours             # nom du menu des pages
 nav_second_label_bottom: Pages du cours (bas de page)
 nav_prev_next_label: Page précédente et suivante  # nom des liens Précédent / Suivant
+nav_footer_label: Tous les cours             # titre des liens du menu principal dans le pied de page
 ```
 
 ## Bloquer l'indexation

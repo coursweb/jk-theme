@@ -455,7 +455,7 @@ pre > code {
   background-color: var(--color-background);
   color: var(--color-grey);
   cursor: pointer;
-  opacity: 0.6;
+  opacity: 0.85; /* icône au repos : au moins 3:1 dans tous les thèmes */
   transition: opacity 0.2s, color 0.2s, border-color 0.2s;
 }
 

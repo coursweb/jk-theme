@@ -1103,8 +1103,7 @@ pre > code {
     padding-left: 0;
   }
 
-  /* Pied de page sur les colonnes de la page : les informations de
-     publication à gauche, sous le menu latéral */
+  /* Pied de page sur les colonnes de la page, aligné sur le contenu */
   .site-footer {
     display: grid;
     grid-template-columns: var(--sidebar-width) var(--main-width);
@@ -1113,14 +1112,27 @@ pre > code {
 
   /* Même largeur que le contenu de la page (.page-content > .wrapper) :
      dans une grille, les marges auto réduiraient le bloc à son contenu */
-  .site-footer > .wrapper {
+  .site-footer > .wrapper,
+  .site-footer > .footer-meta {
     grid-column: 2;
-    grid-row: 1;
     box-sizing: border-box;
     width: 100%;
     max-width: var(--content-width);
   }
 
+  .site-footer > .wrapper {
+    grid-row: 1;
+  }
+
+  .site-footer > .footer-meta {
+    grid-row: 2;
+  }
+}
+
+/* Très grands écrans : les informations de publication à gauche,
+   sous le menu latéral */
+
+@media screen and (min-width: 1400px) and (min-height: 600px) {
   .site-footer > .footer-meta {
     grid-column: 1;
     grid-row: 1;

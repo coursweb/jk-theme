@@ -1111,9 +1111,14 @@ pre > code {
     align-items: start;
   }
 
+  /* Même largeur que le contenu de la page (.page-content > .wrapper) :
+     dans une grille, les marges auto réduiraient le bloc à son contenu */
   .site-footer > .wrapper {
     grid-column: 2;
     grid-row: 1;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: var(--content-width);
   }
 
   .site-footer > .footer-meta {

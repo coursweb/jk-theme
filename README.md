@@ -93,6 +93,25 @@ footer_col_2: <ul class="social-media-list"><li><a href="https://github.com/gith
 footer_col_3: Un cours sur diverses procédures pour gérer un serveur web.
 ```
 
+### Informations de publication
+
+Sous les trois colonnes, une ligne discrète indique :
+
+- la date et l'heure de génération de la page ;
+- la version publiée (le commit) et un lien vers l'historique de la page sur GitHub, qui montre aussi qui l'a modifiée ;
+- les contributeurs du dépôt et leur nombre de commits (sans les robots) ;
+- « Réalisé avec Jekyll et le thème jk-theme ».
+
+Les informations GitHub sont fournies par GitHub Pages lors de la publication : elles n'apparaissent pas en local.
+
+Par défaut, GitHub Pages donne l'heure en UTC. Pour l'heure suisse, ajouter dans `_config.yml` :
+
+```
+timezone: Europe/Zurich
+```
+
+Pour masquer ce bloc : `footer_meta: false`.
+
 ## Boutons de la page et réglages d'affichage
 
 Chaque page affiche, en bas à droite, une pastille avec trois boutons :

@@ -578,6 +578,36 @@ pre > code {
   padding-left: var(--spacing-half);
 }
 
+/* Informations de publication (_includes/footer-meta.html) */
+.footer-meta {
+  margin-top: var(--spacing-half);
+  padding-top: var(--spacing-half);
+  border-top: 1px solid var(--color-grey-light);
+  font-size: var(--font-size-small);
+  color: var(--color-grey-dark);
+}
+
+.footer-meta p {
+  margin: 0 0 0.3em;
+}
+
+.footer-meta a {
+  color: inherit;
+  text-decoration: underline;
+}
+
+.footer-meta code {
+  padding: 0 0.3em;
+  font-size: 0.95em;
+}
+
+/* Séparateur « · » entre les éléments d'une ligne (décoratif) */
+.footer-meta-list span + span::before {
+  content: "·";
+  content: "·" / "";
+  margin: 0 0.5em;
+}
+
 @media screen and (max-width: 800px) {
   .footer-col-wrapper {
     grid-template-columns: 50% 50%;

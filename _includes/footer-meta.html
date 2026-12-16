@@ -1,0 +1,68 @@
+{% comment %}
+
+  Informations de publication, en bas du pied de page (footer.html) :
+  - date et heure de génération du site (site.time) ;
+  - commit publié et lien vers l'historique de la page sur GitHub ;
+  - contributeurs du dépôt et nombre de leurs commits ;
+  - « Réalisé avec Jekyll et jk-theme ».
+
+  Les informations GitHub (site.github) sont fournies par GitHub Pages
+  lors du build (plugin jekyll-github-metadata). En local, elles sont
+  absentes et ces lignes ne s'affichent pas.
+  GitHub ne donne pas les contributeurs d'une page : le lien
+  « Historique de cette page » mène à la liste de ses commits.
+
+  Option : `footer_meta: false` dans _config.yml masque ce bloc.
+
+{% endcomment %}
+{% unless site.footer_meta == false %}
+{% assign lang_code = site.lang | default: "fr" | slice: 0, 2 | downcase %}
+{% assign gh = site.github %}
+{% assign branch = gh.source.branch | default: "main" %}
+{% assign people = gh.contributors | where_exp: "c", "c.type != 'Bot'" %}
+{% assign commits = 0 %}
+{% for c in people %}{% assign commits = commits | plus: c.contributions %}{% endfor %}
+
+{% if lang_code == "en" %}
+  {% capture built %}{{ site.time | date: "%B %-d, %Y, %H:%M %Z" }}{% endcapture %}
+  {% assign t_built = "Page generated on" %}
+  {% assign t_version = "Version" %}
+  {% assign t_history = "History of this page" %}
+  {% assign t_contributors = "Contributors" %}
+  {% assign t_commits = "commits" %}
+  {% assign t_colon = ":" %}
+  {% capture t_made %}Made with <a href="https://jekyllrb.com/">Jekyll</a> {{ jekyll.version }} and the <a href="https://github.com/coursweb/jk-theme">jk-theme</a> theme.{% endcapture %}
+{% else %}
+  {% assign months = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," %}
+  {% assign month_index = site.time | date: "%-m" | minus: 1 %}
+  {% assign day = site.time | date: "%-d" %}
+  {% if day == "1" %}{% assign day = "1er" %}{% endif %}
+  {% capture built %}{{ day }} {{ months[month_index] }} {{ site.time | date: "%Y" }} à {{ site.time | date: "%H:%M %Z" }}{% endcapture %}
+  {% assign t_built = "Page générée le" %}
+  {% assign t_version = "Version" %}
+  {% assign t_history = "Historique de cette page" %}
+  {% assign t_contributors = "Contributeurs" %}
+  {% assign t_commits = "commits" %}
+  {% assign t_colon = "&nbsp;:" %}
+  {% capture t_made %}Réalisé avec <a href="https://jekyllrb.com/">Jekyll</a> {{ jekyll.version }} et le thème <a href="https://github.com/coursweb/jk-theme">jk-theme</a>.{% endcapture %}
+{% endif %}
+
+<div class="footer-meta">
+  <p class="footer-meta-list">
+    <span>{{ t_built }} <time datetime="{{ site.time | date_to_xmlschema }}">{{ built }}</time></span>
+    {% if gh.repository_url and gh.build_revision %}
+    <span>{{ t_version }} <a href="{{ gh.repository_url }}/commit/{{ gh.build_revision }}"><code>{{ gh.build_revision | slice: 0, 7 }}</code></a></span>
+    {% endif %}
+    {% if gh.repository_url and page.path %}
+    <span><a href="{{ gh.repository_url }}/commits/{{ branch }}/{{ page.path }}">{{ t_history }}</a></span>
+    {% endif %}
+  </p>
+  {% if people.size > 0 %}
+  <p>
+    {{ t_contributors }} ({{ commits }} {{ t_commits }}){{ t_colon }}
+    {% for c in people limit: 12 %}<a href="{{ c.html_url }}">{{ c.login }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}{% if people.size > 12 %}…{% endif %}
+  </p>
+  {% endif %}
+  <p>{{ t_made }}</p>
+</div>
+{% endunless %}

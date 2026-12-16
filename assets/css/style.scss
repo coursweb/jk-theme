@@ -517,7 +517,8 @@ pre > code {
 /* En-tête */
 
 .site-header {
-  border-top: 5px solid var(--color-grey-dark);
+  /* Filet très léger : la barre de progression de la lecture le remplit */
+  border-top: 5px solid light-dark(#00000010, #ffffff14);
   border-bottom: 1px solid var(--color-grey-light);
   min-height: 56px;
   /* Contexte de positionnement pour le menu mobile */

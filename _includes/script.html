@@ -10,5 +10,7 @@ JavaScript natif : aucune dépendance (jQuery n'est plus utilisé).
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.3.1/anchor.min.js" integrity="sha512-zPB79j2C+3sFS9zcA3vg/z6bVKzJVEyu9pY5w89akQRys76zpAT2t6S3wZKla3QQ14O5l/Yt0RUQ/DHXx82Y5g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
-   anchors.add();
+   /* Liens d'ancre sur les intertitres du contenu seulement
+      (pas dans le pied de page ni dans le panneau « Affichage ») */
+   anchors.add('.post-content h2, .post-content h3, .post-content h4, .post-content h5, .post-content h6');
 </script>

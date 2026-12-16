@@ -601,6 +601,28 @@ pre > code {
   font-size: 0.95em;
 }
 
+/* Contributeurs : avatar GitHub + nom */
+.footer-contributors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3em 0.9em;
+}
+
+.footer-contributor {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.footer-contributor img {
+  margin: 0; /* annule la marge des images du contenu */
+  width: 1.5em;
+  height: 1.5em;
+  border-radius: 50%;
+  border: 1px solid var(--color-grey-light);
+}
+
 /* Séparateur « · » entre les éléments d'une ligne (décoratif) */
 .footer-meta-list span + span::before {
   content: "·";

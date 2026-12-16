@@ -99,7 +99,7 @@ Sous les trois colonnes, une ligne discrète indique :
 
 - la date et l'heure de génération de la page ;
 - la version publiée (le commit) et un lien vers l'historique de la page sur GitHub, qui montre aussi qui l'a modifiée ;
-- les contributeurs du dépôt et leur nombre de commits (sans les robots) ;
+- les contributeurs du dépôt, avec leur avatar GitHub, et leur nombre de commits (sans les robots) ;
 - « Réalisé avec Jekyll et le thème jk-theme ».
 
 Les informations GitHub sont fournies par GitHub Pages lors de la publication : elles n'apparaissent pas en local.

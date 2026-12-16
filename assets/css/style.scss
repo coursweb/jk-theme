@@ -813,6 +813,12 @@ pre > code {
   border-top: 1px solid var(--color-grey-light);
 }
 
+/* Sections de la page (assets/js/page-position.js) :
+   seulement dans la barre latérale des grands écrans */
+.second-menu .page-sections {
+  display: none;
+}
+
 .page-content .second-menu {
   border-bottom: 0;
   margin-top: var(--spacing);
@@ -961,6 +967,46 @@ pre > code {
     border-top: 2px solid currentColor;
     border-right: 2px solid currentColor;
     transform: rotate(45deg);
+  }
+
+  /* Sections de la page en cours, sous sa cartouche : un filet à
+     gauche, la section qu'on lit est marquée en couleur */
+  .second-menu .page-sections {
+    display: block;
+    margin: 0.4em 0 0.3em calc(0.5em + 1ch); /* filet sous le numéro */
+    padding: 0;
+    font-size: 0.875em;
+    line-height: 1.3;
+  }
+
+  .second-menu .page-sections li {
+    counter-increment: none; /* ne compte pas dans la numérotation */
+    border-left: 2px solid var(--color-grey-light);
+  }
+
+  .second-menu .page-sections a {
+    display: block;
+    margin-left: -2px; /* le filet de la section en cours recouvre l'autre */
+    padding: 0.25em 0 0.25em calc(0.9em + 2px);
+    border: 0;
+    border-left: 2px solid transparent;
+    border-radius: 0;
+    background: none;
+    color: var(--color-grey-dark);
+  }
+
+  .second-menu .page-sections a::before {
+    content: none;
+  }
+
+  .second-menu .page-sections a:hover {
+    color: var(--color-text);
+    text-decoration: underline;
+  }
+
+  .second-menu .page-sections a[aria-current] {
+    border-left-color: var(--color-brand-dark);
+    color: var(--color-brand-dark);
   }
 
   /* Masquer le menu du bas */

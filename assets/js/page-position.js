@@ -6,6 +6,8 @@
  * - Grands écrans : sous la cartouche de la page en cours, dans le menu
  *   latéral, la liste des intertitres (h2) de la page. Celui de la
  *   section qu'on lit est mis en évidence (aria-current="location").
+ * - Tous les écrans : une fine barre de progression de la lecture en
+ *   haut de la fenêtre (décorative, masquée aux lecteurs d'écran).
  */
 
 (function () {
@@ -50,13 +52,28 @@
   }
 
 
+  // Barre de progression
+  // ********************
+
+  var bar = document.createElement('div');
+  bar.className = 'reading-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  document.body.insertBefore(bar, document.body.firstChild);
+
+
   // Mise à jour au défilement
   // *************************
 
   var current = -1;
 
   function update() {
-    var scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    var root = document.documentElement;
+    var scrollable = root.scrollHeight - window.innerHeight;
+    var progress = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+    bar.style.setProperty('--progress', progress);
+    bar.hidden = scrollable <= 0;
+
+    if (!sectionLinks.length) return;
 
     // Section en cours : le dernier h2 passé au-dessus du premier quart
     // de la fenêtre ; tout en bas de la page, la dernière section.
@@ -83,8 +100,6 @@
       update();
     });
   }
-
-  if (!sectionLinks.length) return;
 
   window.addEventListener('scroll', schedule, { passive: true });
   window.addEventListener('resize', schedule);

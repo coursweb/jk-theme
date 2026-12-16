@@ -27,8 +27,8 @@
   });
   var currentItem = document.querySelector('#secondary-menu a[aria-current="page"]');
 
-  // Au moins deux sections, et pas sur la page d'accueil (menu en haut)
-  if (currentItem && headings.length > 1 && !document.body.classList.contains('homepage')) {
+  // Au moins une section, et pas sur la page d'accueil (menu en haut)
+  if (currentItem && headings.length && !document.body.classList.contains('homepage')) {
     var list = document.createElement('ul');
     list.className = 'page-sections';
     list.setAttribute('aria-label', isEnglish ? 'Sections of this page' : 'Sections de la page');

@@ -18,7 +18,7 @@
   var DEFAULTS = { theme: 'auto', font: 'sans', size: '1' };
   var ALLOWED = {
     theme: ['auto', 'light', 'sepia', 'dark'],
-    font: ['sans', 'serif', 'legible'],
+    font: ['sans', 'serif', 'legible', 'source'],
     size: ['0', '1', '2', '3', '4']
   };
 

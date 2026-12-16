@@ -21,7 +21,7 @@
     (function () {
       try {
         var s = JSON.parse(localStorage.getItem('jk-theme-display')) || {};
-        var ok = { theme: /^(light|sepia|dark)$/, font: /^(serif|legible)$/, size: /^[0234]$/ };
+        var ok = { theme: /^(light|sepia|dark)$/, font: /^(serif|legible|source)$/, size: /^[0234]$/ };
         for (var k in ok) {
           if (ok[k].test(s[k])) document.documentElement.setAttribute('data-' + k, s[k]);
         }

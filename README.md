@@ -99,7 +99,7 @@ Chaque page affiche, en bas à droite, une pastille avec trois boutons :
 
 - **modifier** la page sur GitHub ;
 - lancer la **présentation** (slideshow, sur grand écran seulement) ;
-- **Aa** : ouvre le panneau « Affichage », pour choisir le thème de couleurs (auto, clair, sépia, sombre), la police (sans serif, serif, lisible) et la taille du texte.
+- **Aa** : ouvre le panneau « Affichage », pour choisir le thème de couleurs (auto, clair, sépia, sombre), la police (sans serif, serif, lisible, Source Sans) et la taille du texte.
 
 Par défaut, le thème suit le réglage clair / sombre du système. Les choix des visiteurs sont mémorisés dans leur navigateur et valent pour tous les cours publiés sur le même domaine.
 

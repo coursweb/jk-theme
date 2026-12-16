@@ -863,6 +863,42 @@ pre > code {
   font-size: var(--font-size-step-3);
 }
 
+/* Numérotation des h2 (pas des h3 et suivants), reprise dans le menu de
+   gauche (.page-sections), au format « 1) ». Le numéro fait partie du
+   nom du titre : les lecteurs d'écran l'annoncent. */
+.post-content {
+  counter-reset: section;
+}
+
+.post-content h2 {
+  counter-increment: section;
+  /* Numéro en retrait : un titre sur deux lignes reste aligné */
+  padding-left: 0.9em; /* = largeur du numéro : 1.5em × 0.6 */
+  text-indent: -0.9em;
+}
+
+.post-content h2::before {
+  content: counter(section) ")";
+  display: inline-block;
+  min-width: 1.5em; /* « 1) » à « 9) » : jamais plus de 9 h2 */
+  text-indent: 0;
+  font-size: 0.6em;
+  font-weight: var(--font-weight-bold);
+  font-variant-numeric: tabular-nums;
+  vertical-align: 0.15em;
+  color: var(--color-grey);
+}
+
+/* Page d'accueil : pas de numérotation */
+.homepage .post-content h2 {
+  padding-left: 0;
+  text-indent: 0;
+}
+
+.homepage .post-content h2::before {
+  content: none;
+}
+
 .post-content h3 {
   font-size: var(--font-size-step-2);
 }
@@ -1232,6 +1268,31 @@ pre > code {
     content: none;
   }
 
+  /* Sections (h2) numérotées comme dans la page ; h3 sans numéro */
+  .second-menu .page-sections {
+    counter-reset: section;
+  }
+
+  .second-menu .page-sections > li {
+    counter-increment: section;
+  }
+
+  .second-menu .page-sections > li > a {
+    display: grid;
+    grid-template-columns: 2ch 1fr;
+    gap: 0.2em;
+  }
+
+  .second-menu .page-sections > li > a::before {
+    content: counter(section) ")";
+    font-variant-numeric: tabular-nums;
+    color: var(--color-menu-number);
+  }
+
+  .second-menu .page-sections > li > a[aria-current]::before {
+    color: inherit;
+  }
+
   /* h3 : sous-liste en retrait, le filet reste celui du h2 */
   .second-menu .page-sections ul {
     display: block;
@@ -1244,7 +1305,7 @@ pre > code {
   }
 
   .second-menu .page-sections li li a {
-    padding-left: calc(1.8em + 2px);
+    padding-left: calc(0.9em + 2px + 2ch + 0.2em); /* aligné sur le titre du h2 */
   }
 
   .second-menu .page-sections a:hover {

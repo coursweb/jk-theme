@@ -101,6 +101,7 @@ Plus bas, une ligne discrète (à gauche sous le menu à partir de 1400px de lar
 
 - la date et l'heure de génération de la page ;
 - la version publiée (le commit) et un lien vers l'historique de la page sur GitHub, qui montre aussi qui l'a modifiée ;
+- des liens vers le dépôt : code source, « Signaler une erreur » (ouvre une issue GitHub avec le titre de la page déjà rempli) et « Proposer une modification » ;
 - les contributeurs du dépôt, avec leur avatar GitHub, et leur nombre de commits (sans les robots) ;
 - « Réalisé avec Jekyll et le thème jk-theme ».
 

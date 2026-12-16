@@ -4,6 +4,8 @@
   sous les colonnes, ou à gauche sous le menu latéral dès 1400px de large.
   - date et heure de génération du site (site.time) ;
   - commit publié et lien vers l'historique de la page sur GitHub ;
+  - liens vers le dépôt : code source, signaler une erreur (nouvelle
+    issue, titre déjà rempli), proposer une modification ;
   - contributeurs du dépôt (avec leur avatar GitHub) et nombre de
     leurs commits ;
   - « Réalisé avec Jekyll et jk-theme ».
@@ -33,6 +35,11 @@
   {% assign t_contributors = "Contributors" %}
   {% assign t_commits = "commits" %}
   {% assign t_colon = ":" %}
+  {% assign t_source = "Source code" %}
+  {% assign t_report = "Report an error" %}
+  {% assign t_report_title = "Error: " %}
+  {% assign t_report_body = "Page: " %}
+  {% assign t_edit = "Suggest a change" %}
   {% capture t_made %}Made with <a href="https://jekyllrb.com/">Jekyll</a> {{ jekyll.version }} and the <a href="https://github.com/coursweb/jk-theme">jk-theme</a> theme.{% endcapture %}
 {% else %}
   {% assign months = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," %}
@@ -46,6 +53,11 @@
   {% assign t_contributors = "Contributeurs" %}
   {% assign t_commits = "commits" %}
   {% assign t_colon = "&nbsp;:" %}
+  {% assign t_source = "Code source" %}
+  {% assign t_report = "Signaler une erreur" %}
+  {% assign t_report_title = "Erreur : " %}
+  {% assign t_report_body = "Page : " %}
+  {% assign t_edit = "Proposer une modification" %}
   {% capture t_made %}Réalisé avec <a href="https://jekyllrb.com/">Jekyll</a> {{ jekyll.version }} et le thème <a href="https://github.com/coursweb/jk-theme">jk-theme</a>.{% endcapture %}
 {% endif %}
 
@@ -59,6 +71,17 @@
     <span><a href="{{ gh.repository_url }}/commits/{{ branch }}/{{ page.path }}">{{ t_history }}</a></span>
     {% endif %}
   </p>
+  {% if gh.repository_url %}
+  {% assign issue_title = t_report_title | append: page.title | url_encode %}
+  {% assign issue_body = page.url | absolute_url | prepend: t_report_body | url_encode %}
+  <p class="footer-meta-list">
+    <span><a href="{{ gh.repository_url }}">{{ t_source }}</a></span>
+    <span><a href="{{ gh.repository_url }}/issues/new?title={{ issue_title }}&amp;body={{ issue_body }}">{{ t_report }}</a></span>
+    {% if page.path %}
+    <span><a href="{{ gh.repository_url }}/edit/{{ branch }}/{{ page.path }}">{{ t_edit }}</a></span>
+    {% endif %}
+  </p>
+  {% endif %}
   {% if people.size > 0 %}
   <p class="footer-contributors">
     <span>{{ t_contributors }} ({{ commits }} {{ t_commits }}){{ t_colon }}</span>

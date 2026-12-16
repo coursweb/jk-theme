@@ -912,7 +912,7 @@ pre > code {
 
   .second-menu a {
     display: grid;
-    grid-template-columns: 2ch 1fr; /* deux chiffres ; un titre long reste aligné */
+    grid-template-columns: 2ch 1fr auto; /* numéro (deux chiffres), titre, chevron */
     gap: 0.4em;
     align-items: baseline;
     padding: 0.35em 0.5em;
@@ -949,6 +949,18 @@ pre > code {
 
   .second-menu a.active::before {
     color: #fff;
+  }
+
+  /* Chevron à droite de la page en cours (dessiné en CSS, décoratif) */
+  .second-menu a.active::after {
+    content: "";
+    align-self: center;
+    width: 0.4em;
+    height: 0.4em;
+    margin-right: 0.15em;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(45deg);
   }
 
   /* Masquer le menu du bas */

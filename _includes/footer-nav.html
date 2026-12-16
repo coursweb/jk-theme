@@ -1,8 +1,8 @@
 {% comment %}
 
-  Liens du menu principal (site.chapters, voir nav-primary.html),
-  repris dans le pied de page : on y trouve les autres cours sans
-  remonter en haut de la page.
+  « Autres cours » : les liens du menu principal (site.chapters, voir
+  nav-primary.html), repris dans une colonne du pied de page, sans le
+  cours actuel.
 
   Option : `nav_footer_label` dans _config.yml change le nom de cette
   navigation (affiché et lu par les lecteurs d'écran).
@@ -11,17 +11,17 @@
 {% if site.chapters.size > 0 %}
 {% assign lang_code = site.lang | default: "fr" | slice: 0, 2 | downcase %}
 {% if lang_code == "en" %}
-  {% assign nav_label = site.nav_footer_label | default: "All courses" %}
+  {% assign nav_label = site.nav_footer_label | default: "Other courses" %}
 {% else %}
-  {% assign nav_label = site.nav_footer_label | default: "Tous les cours" %}
+  {% assign nav_label = site.nav_footer_label | default: "Autres cours" %}
 {% endif %}
 {% assign page_url_this = site.url | append: site.baseurl | append: "/" %}
-<nav class="footer-nav" aria-labelledby="footer-nav-title">
+<nav class="footer-col footer-nav" aria-labelledby="footer-nav-title">
   <h3 id="footer-nav-title" class="footer-nav-title">{{ nav_label }}</h3>
   <ul>
-    {% for chapter in site.chapters %}
-    <li><a href="{{ chapter.url }}"{% if chapter.url == page_url_this %} aria-current="true"{% endif %}>{{ chapter.title }}</a></li>
-    {% endfor %}
+    {% for chapter in site.chapters %}{% unless chapter.url == page_url_this %}
+    <li><a href="{{ chapter.url }}">{{ chapter.title }}</a></li>
+    {% endunless %}{% endfor %}
   </ul>
 </nav>
 {% endif %}

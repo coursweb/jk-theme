@@ -13,12 +13,12 @@
         {{ site.footer_col_2 }}
       </div>
 
+      {% include footer-nav.html %}
+
       <div class="footer-col footer-col-3">
         {% if site.footer_col_3 %}{{ site.footer_col_3 }}{% else %}{{ site.description }}{% endif %}
       </div>
     </div>
-
-    {% include footer-nav.html %}
 
   </div>
 

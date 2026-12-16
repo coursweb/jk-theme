@@ -83,7 +83,7 @@ Si vous voulez inclure le contenu du README, p.ex. dans votre page d'accueil, vo
 
 ## Configurer le pied de page
 
-Le pied de page est divisé en trois colonnes. Le contenu peut être renseigné dans `_config.yml` de la façon suivante:
+Le pied de page est divisé en trois colonnes, plus la colonne « Autres cours » (voir plus bas). Le contenu peut être renseigné dans `_config.yml` de la façon suivante:
 
 ```
 footer_col_1: <ul class="contact-list">
@@ -93,7 +93,7 @@ footer_col_2: <ul class="social-media-list"><li><a href="https://github.com/gith
 footer_col_3: Un cours sur diverses procédures pour gérer un serveur web.
 ```
 
-Sous les colonnes, les liens du menu principal (`chapters`) sont repris sous le titre « Tous les cours » (modifiable avec `nav_footer_label`).
+Une colonne « Autres cours » reprend les liens du menu principal (`chapters`), sans le cours actuel (titre modifiable avec `nav_footer_label`).
 
 ### Informations de publication
 
@@ -144,7 +144,7 @@ skip_menu: Aller au menu secondaire          # lien d'évitement vers le menu
 nav_second_label: Pages du cours             # nom du menu des pages
 nav_second_label_bottom: Pages du cours (bas de page)
 nav_prev_next_label: Page précédente et suivante  # nom des liens Précédent / Suivant
-nav_footer_label: Tous les cours             # titre des liens du menu principal dans le pied de page
+nav_footer_label: Autres cours               # titre de la colonne « Autres cours » du pied de page
 ```
 
 ## Bloquer l'indexation

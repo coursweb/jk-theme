@@ -912,10 +912,10 @@ pre > code {
 
   .second-menu a {
     display: grid;
-    grid-template-columns: 1.6em 1fr; /* un titre long reste aligné */
-    gap: 0.6em;
+    grid-template-columns: 2ch 1fr; /* deux chiffres ; un titre long reste aligné */
+    gap: 0.4em;
     align-items: baseline;
-    padding: 0.45em 0.7em 0.45em 0.5em;
+    padding: 0.35em 0.5em;
     border: 1px solid var(--color-grey-light);
     border-radius: 0.3em;
     background-color: light-dark(#00000008, #ffffff0a); /* fond très léger */
@@ -932,7 +932,6 @@ pre > code {
     font-size: 0.875em;
     font-weight: var(--font-weight-bold);
     font-variant-numeric: tabular-nums;
-    text-align: right;
   }
 
   .second-menu a:hover,

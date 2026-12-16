@@ -1015,6 +1015,21 @@ pre > code {
     content: none;
   }
 
+  /* h3 : sous-liste en retrait, le filet reste celui du h2 */
+  .second-menu .page-sections ul {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+
+  .second-menu .page-sections li li {
+    border-left: 0;
+  }
+
+  .second-menu .page-sections li li a {
+    padding-left: calc(1.8em + 2px);
+  }
+
   .second-menu .page-sections a:hover {
     color: var(--color-text);
     text-decoration: underline;

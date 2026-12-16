@@ -4,8 +4,9 @@
  * JavaScript natif, sans dépendance. Chargé dans _includes/script.html
  *
  * - Grands écrans : sous la cartouche de la page en cours, dans le menu
- *   latéral, la liste des intertitres (h2) de la page. Celui de la
- *   section qu'on lit est mis en évidence (aria-current="location").
+ *   latéral, la liste des intertitres (h2, et h3 en sous-liste) de la
+ *   page. Celui de la section qu'on lit est mis en évidence
+ *   (aria-current="location").
  * - Tous les écrans : une fine barre de progression de la lecture en
  *   haut de la fenêtre (décorative, masquée aux lecteurs d'écran).
  */
@@ -22,7 +23,7 @@
   // ***************************************
 
   var sectionLinks = [];
-  var headings = Array.prototype.filter.call(content.querySelectorAll('h2'), function (h) {
+  var headings = Array.prototype.filter.call(content.querySelectorAll('h2, h3'), function (h) {
     return h.id;
   });
   var currentItem = document.querySelector('#secondary-menu a[aria-current="page"]');
@@ -32,6 +33,8 @@
     var list = document.createElement('ul');
     list.className = 'page-sections';
     list.setAttribute('aria-label', isEnglish ? 'Sections of this page' : 'Sections de la page');
+
+    var lastH2Item = null; // élément de liste qui reçoit les h3 suivants
 
     headings.forEach(function (heading) {
       // Texte du titre, sans le lien d'ancre ajouté par anchor.js
@@ -44,8 +47,19 @@
       link.textContent = copy.textContent.trim();
       var item = document.createElement('li');
       item.appendChild(link);
-      list.appendChild(item);
       sectionLinks.push(link);
+
+      if (heading.tagName === 'H3' && lastH2Item) {
+        var sublist = lastH2Item.querySelector('ul');
+        if (!sublist) {
+          sublist = document.createElement('ul');
+          lastH2Item.appendChild(sublist);
+        }
+        sublist.appendChild(item);
+      } else {
+        list.appendChild(item);
+        if (heading.tagName === 'H2') lastH2Item = item;
+      }
     });
 
     currentItem.parentNode.appendChild(list);
@@ -75,7 +89,7 @@
 
     if (!sectionLinks.length) return;
 
-    // Section en cours : le dernier h2 passé au-dessus du premier quart
+    // Section en cours : le dernier h2 ou h3 passé au-dessus du premier quart
     // de la fenêtre ; tout en bas de la page, la dernière section.
     var index = -1;
     var line = window.innerHeight * 0.25;

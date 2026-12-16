@@ -44,9 +44,30 @@
   --font-text: var(--font-base);   /* texte des pages (.post-content) */
   --font-code: Monoist-Web, monospace;
 
-  --font-size-base: 16px;
-  --font-size-small: 14px;
-  --font-size-code: 15px;
+  /* Échelle typographique fluide.
+     Chaque taille grandit avec la largeur de la fenêtre, entre 400px et
+     1280px de large, puis reste fixe (clamp). Le rapport entre deux
+     niveaux passe de 1,15 (petits écrans) à 1,2 (grands écrans) :
+       niveau   400px  1280px   utilisé pour
+       0        16px    17px    texte
+       1        18px    20px    h4 à h6
+       2        21px    24px    h3
+       3        24px    29px    h2, titre du site
+       4        28px    35px    h1 dans le texte
+       5        32px    42px    titre de la page
+     Les tailles sont en rem : elles suivent aussi la taille de police
+     choisie dans le navigateur.
+     --font-scale multiplie le tout : c'est le réglage « Taille du
+     texte » du panneau « Affichage ». */
+  --font-scale: 1;
+  --font-size-base: calc(var(--font-scale) * clamp(1rem, 0.9716rem + 0.1136vw, 1.0625rem));
+  --font-size-small: calc(var(--font-scale) * 0.875rem);
+  --font-size-code: calc(var(--font-size-base) * 0.94);
+  --font-size-step-1: calc(var(--font-scale) * clamp(1.15rem, 1.093rem + 0.2273vw, 1.275rem));
+  --font-size-step-2: calc(var(--font-scale) * clamp(1.323rem, 1.228rem + 0.3773vw, 1.53rem));
+  --font-size-step-3: calc(var(--font-scale) * clamp(1.521rem, 1.377rem + 0.5739vw, 1.836rem));
+  --font-size-step-4: calc(var(--font-scale) * clamp(1.749rem, 1.542rem + 0.8261vw, 2.203rem));
+  --font-size-step-5: calc(var(--font-scale) * clamp(2.011rem, 1.724rem + 1.15vw, 2.644rem));
   --font-weight-base: 400;
   --font-weight-bold: 700;
   --font-weight-title: 700;
@@ -161,10 +182,10 @@
   --font-title: var(--font-text);
 }
 
-:root[data-size="0"] { --font-size-base: 14px; --font-size-code: 13px; }
-:root[data-size="2"] { --font-size-base: 18px; --font-size-code: 16px; }
-:root[data-size="3"] { --font-size-base: 20px; --font-size-code: 18px; }
-:root[data-size="4"] { --font-size-base: 22px; --font-size-code: 19px; }
+:root[data-size="0"] { --font-scale: 0.875; }
+:root[data-size="2"] { --font-scale: 1.125; }
+:root[data-size="3"] { --font-scale: 1.25; }
+:root[data-size="4"] { --font-scale: 1.375; }
 
 
 /* ==========================================================================
@@ -513,7 +534,7 @@ pre > code {
 }
 
 .site-title {
-  font-size: 26px;
+  font-size: var(--font-size-step-3);
   font-weight: var(--font-weight-bold);
   font-family: var(--font-base); /* comme les menus (pas la police des titres) */
   line-height: 1;
@@ -533,7 +554,7 @@ pre > code {
 }
 
 .footer-heading {
-  font-size: 18px;
+  font-size: var(--font-size-step-1);
   margin-bottom: var(--spacing-half);
 }
 
@@ -548,7 +569,7 @@ pre > code {
   display: grid;
   grid-template-columns: 35% 20% 45%;
   align-items: start;
-  font-size: 15px;
+  font-size: calc(var(--font-size-base) * 0.94);
   color: var(--color-grey);
   margin-left: calc(var(--spacing-half) * -1);
 }
@@ -592,14 +613,8 @@ pre > code {
 }
 
 .post-title {
-  font-size: 42px;
-  line-height: 1;
-}
-
-@media screen and (max-width: 800px) {
-  .post-title {
-    font-size: 36px;
-  }
+  font-size: var(--font-size-step-5);
+  line-height: 1.1;
 }
 
 .post-content {
@@ -625,41 +640,21 @@ pre > code {
 }
 
 .post-content h1 {
-  font-size: 28px;
+  font-size: var(--font-size-step-4);
 }
 
 .post-content h2 {
-  font-size: 24px;
+  font-size: var(--font-size-step-3);
 }
 
 .post-content h3 {
-  font-size: 22px;
+  font-size: var(--font-size-step-2);
 }
 
 .post-content h4,
 .post-content h5,
 .post-content h6 {
-  font-size: 18px;
-}
-
-@media screen and (max-width: 800px) {
-  .post-content h1 {
-    font-size: 26px;
-  }
-
-  .post-content h2 {
-    font-size: 22px;
-  }
-
-  .post-content h3 {
-    font-size: 20px;
-  }
-
-  .post-content h4,
-  .post-content h5,
-  .post-content h6 {
-    font-size: 16px;
-  }
+  font-size: var(--font-size-step-1);
 }
 
 .post-content strong,

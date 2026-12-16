@@ -669,6 +669,18 @@ pre > code {
   }
 }
 
+/* Écrans moyens (601 à 800px) : à gauche la description et les
+   colonnes 1 et 2, l'une sous l'autre ; à droite « Autres cours » */
+@media screen and (min-width: 601px) and (max-width: 800px) {
+  /* 4e ligne flexible : la colonne de droite, plus haute, n'étire pas
+     les lignes de gauche */
+  .footer-col-wrapper:has(.footer-nav) { grid-template-rows: auto auto auto 1fr; }
+  .footer-col-wrapper:has(.footer-nav) .footer-col-3 { grid-column: 1; grid-row: 1; }
+  .footer-col-wrapper:has(.footer-nav) .footer-col-1 { grid-column: 1; grid-row: 2; }
+  .footer-col-wrapper:has(.footer-nav) .footer-col-2 { grid-column: 1; grid-row: 3; }
+  .footer-col-wrapper:has(.footer-nav) .footer-nav   { grid-column: 2; grid-row: 1 / span 4; }
+}
+
 /* Mobile : une colonne, la description du cours en premier */
 @media screen and (max-width: 600px) {
   .footer-col-wrapper,

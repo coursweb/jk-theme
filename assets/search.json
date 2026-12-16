@@ -1,0 +1,39 @@
+---
+# Index de recherche (assets/js/search.js) : généré par Jekyll à chaque
+# publication, au format JSON. Une entrée par section de page (texte
+# avant le premier h2, puis chaque h2), pour que les résultats mènent
+# directement au bon intertitre.
+# Pages indexées : `layout: page` avec un titre, sauf `search: false`.
+---
+{%- assign allpages = site.pages | where: "layout", "page" | sort_natural: "path" -%}
+{%- assign first = true -%}
+{%- capture tag_open -%}{% raw %}{%{% endraw %}{%- endcapture -%}
+{%- capture tag_close -%}{% raw %}%}{% endraw %}{%- endcapture -%}
+[
+{%- for p in allpages -%}
+{%- if p.title and p.search != false -%}
+{%- comment -%} Balises Liquid retirées du texte source (include, raw…) {%- endcomment -%}
+{%- assign raw_parts = p.content | split: tag_open -%}
+{%- capture source -%}{%- for part in raw_parts -%}{%- if forloop.first -%}{{ part }}{%- else -%}{{ part | split: tag_close | last }}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- assign html = source | markdownify -%}
+{%- assign sections = html | split: '<h2 id="' -%}
+{%- for section in sections -%}
+{%- if forloop.first -%}
+  {%- assign anchor = "" -%}
+  {%- assign heading = "" -%}
+  {%- assign body = section -%}
+{%- else -%}
+  {%- assign anchor = section | split: '"' | first -%}
+  {%- assign head_html = section | split: '</h2>' | first -%}
+  {%- assign heading = head_html | prepend: '<h2 id="' | strip_html | strip -%}
+  {%- assign body = section | remove_first: head_html -%}
+{%- endif -%}
+{%- assign text = body | strip_html | normalize_whitespace | strip -%}
+{%- if text != "" or heading != "" -%}
+{%- unless first -%},{%- endunless -%}{%- assign first = false %}
+{"title":{{ p.title | jsonify }},"url":{{ p.url | relative_url | jsonify }},"anchor":{{ anchor | jsonify }},"heading":{{ heading | jsonify }},"text":{{ text | jsonify }}}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
+{%- endfor %}
+]

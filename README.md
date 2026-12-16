@@ -123,6 +123,19 @@ Pour les licences Creative Commons (`CC BY…`, `CC0`), le lien vers le texte de
 
 Pour masquer ce bloc : `footer_meta: false`.
 
+### Recherche dans le cours
+
+Un champ « Rechercher dans le cours » apparaît dans le pied de page, sous le titre. La recherche se fait dans le navigateur, sans service externe :
+
+- Jekyll génère à chaque publication un index `assets/search.json`, avec une entrée par section de page (le texte avant le premier `h2`, puis chaque `h2`) ;
+- l'index n'est téléchargé qu'au premier usage du champ ;
+- les majuscules et les accents sont ignorés (« evitement » trouve « Évitement ») et tous les mots saisis doivent être présents ;
+- chaque résultat mène directement à l'intertitre concerné ; Entrée ouvre le premier résultat, Échap vide le champ.
+
+Seules les pages `layout: page` avec un `title` sont indexées. Pour exclure une page : `search: false` dans son en-tête.
+
+Pour désactiver la recherche sur tout le site : `search: false` dans `_config.yml`.
+
 ## Boutons de la page et réglages d'affichage
 
 Chaque page affiche, en bas à droite, une pastille avec trois boutons :

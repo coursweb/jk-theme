@@ -98,6 +98,7 @@
      bouton actif, en-têtes de tableaux, cartes… et survol */
   --color-fill-brand: light-dark(#007d6e, #005f53);    /* bleu-vert */
   --color-fill-contrast: light-dark(#c400d0, #9a00a3); /* rose */
+  --color-focus: light-dark(#c400d0, #ec8ff2);         /* focus clavier, fuchsia (au moins 3:1 sur tous les fonds : 4,9 clair, 4,3 sépia, 4,8 sombre) */
 
   --color-grey: light-dark(#6b6b6b, #c1b4ba);      /* texte secondaire (AA : 5,3:1 en clair, 5,1:1 en sombre) */
   --color-grey-light: light-dark(#cfcfcf, #705c67); /* bordures, filets */
@@ -379,6 +380,13 @@ a:hover {
   text-decoration: underline;
 }
 
+/* Focus clavier : contour fuchsia partout (remplace le bleu du navigateur),
+   bien distinct du bleu-vert des liens et des éléments actifs */
+:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
 .post-content a {
   text-decoration: underline;
 }
@@ -470,7 +478,7 @@ pre > code {
 }
 
 .code-copy:focus-visible {
-  outline: 3px solid var(--color-brand-dark);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -603,6 +611,116 @@ pre > code {
 
 .footer-nav li {
   margin-bottom: 0.2em;
+}
+
+/* Recherche dans le cours (_includes/footer-search.html, assets/js/search.js) */
+.footer-search {
+  display: block;
+  max-width: 34em;
+  margin-bottom: var(--spacing);
+}
+
+.footer-search[hidden] {
+  display: none;
+}
+
+.footer-search label {
+  display: block;
+  margin-bottom: 0.3em;
+  font-weight: var(--font-weight-bold);
+  color: var(--color-grey-dark);
+}
+
+.footer-search-field {
+  position: relative;
+}
+
+.footer-search-field svg {
+  position: absolute;
+  top: 50%;
+  left: 0.7em;
+  color: var(--color-grey);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.footer-search input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5em 0.7em 0.5em 2.3em;
+  border: 1px solid var(--color-grey); /* au moins 3:1 avec le fond */
+  border-radius: 0.3em;
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.footer-search input::placeholder {
+  color: var(--color-grey);
+  opacity: 1;
+}
+
+.footer-search input:focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.footer-search-status {
+  margin: 0.4em 0 0;
+  font-size: var(--font-size-small);
+  color: var(--color-grey);
+}
+
+.footer-search-status:empty {
+  display: none;
+}
+
+.footer-search-results {
+  margin: 0.5em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-search-results li {
+  margin-bottom: 0.4em;
+}
+
+.footer-search-results a {
+  display: block;
+  padding: 0.5em 0.75em;
+  border: 1px solid var(--color-grey-light);
+  border-radius: 0.3em;
+  background-color: light-dark(#00000008, #ffffff0a);
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.footer-search-results a:hover,
+.footer-search-results a:focus-visible {
+  border-color: var(--color-brand-dark);
+}
+
+.footer-search-title {
+  display: block;
+  font-weight: var(--font-weight-bold);
+}
+
+.footer-search-separator {
+  color: var(--color-grey);
+}
+
+.footer-search-excerpt {
+  display: block;
+  margin-top: 0.2em;
+  font-size: var(--font-size-small);
+  color: var(--color-grey-dark);
+}
+
+.footer-search-results mark {
+  padding: 0 0.1em;
+  border-radius: 2px;
+  background-color: light-dark(#ffe27a, #7a6210);
+  color: inherit;
 }
 
 /* Informations de publication (_includes/footer-meta.html) */
@@ -1356,7 +1474,7 @@ pre > code {
 }
 
 .page-tool:focus-visible {
-  outline: 3px solid var(--color-brand-dark);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -1503,7 +1621,7 @@ pre > code {
 }
 
 .display-choice input:focus-visible + .display-swatch {
-  outline: 3px solid var(--color-brand-dark);
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 
@@ -1573,7 +1691,7 @@ pre > code {
 .display-settings-close:focus-visible,
 .display-reset:focus-visible,
 .display-size-control input:focus-visible {
-  outline: 3px solid var(--color-brand-dark);
+  outline: 3px solid var(--color-focus);
   outline-offset: 2px;
 }
 
@@ -1677,7 +1795,7 @@ figcaption {
 }
 
 .post-content .image-link:focus-visible {
-  outline: 3px solid var(--color-brand-dark);
+  outline: 3px solid var(--color-focus);
   outline-offset: 3px;
 }
 
@@ -1736,7 +1854,7 @@ figcaption {
 }
 
 .lightbox-close:focus-visible {
-  outline: 3px solid var(--color-brand);
+  outline: 3px solid var(--color-focus);
 }
 
 @keyframes lightbox-in {

@@ -1,0 +1,39 @@
+{% comment %}
+
+  Recherche dans le cours, dans le pied de page.
+  Index : assets/search.json (généré par Jekyll), script : assets/js/search.js.
+  Le formulaire est masqué tant que le script n'a pas démarré
+  (sans JavaScript, il ne servirait à rien).
+
+  Option : `search: false` dans _config.yml désactive la recherche.
+
+{% endcomment %}
+{% unless site.search == false %}
+{% assign lang_code = site.lang | default: "fr" | slice: 0, 2 | downcase %}
+{% if lang_code == "en" %}
+  {% assign t_label = "Search this course" %}
+  {% assign t_placeholder = "e.g. contrast" %}
+  {% assign t_status = "Type at least 2 characters." %}
+  {% assign t_results = "results|result|No results for “%s”" %}
+  {% assign t_loading = "Loading the index…" %}
+  {% assign t_error = "The search index could not be loaded." %}
+{% else %}
+  {% assign t_label = "Rechercher dans le cours" %}
+  {% assign t_placeholder = "p. ex. contraste" %}
+  {% assign t_status = "Saisir au moins 2 caractères." %}
+  {% assign t_results = "résultats|résultat|Aucun résultat pour « %s »" %}
+  {% assign t_loading = "Chargement de l'index…" %}
+  {% assign t_error = "L'index de recherche n'a pas pu être chargé." %}
+{% endif %}
+<search class="footer-search" hidden>
+  <form class="footer-search-form" role="search" action="#" data-index="{{ '/assets/search.json' | relative_url }}?v={{ site.time | date: '%s' }}" data-results="{{ t_results }}" data-loading="{{ t_loading }}" data-error="{{ t_error }}" data-hint="{{ t_status }}">
+    <label for="site-search">{{ t_label }}</label>
+    <div class="footer-search-field">
+      <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <input type="search" id="site-search" name="q" autocomplete="off" spellcheck="false" placeholder="{{ t_placeholder }}" aria-describedby="site-search-status">
+    </div>
+    <p id="site-search-status" class="footer-search-status" aria-live="polite"></p>
+    <ol class="footer-search-results"></ol>
+  </form>
+</search>
+{% endunless %}

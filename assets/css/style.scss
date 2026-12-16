@@ -158,7 +158,9 @@
   --color-menu-button: #5e503d;
 }
 
-/* Polices et tailles du texte choisies dans le panneau « Affichage ».
+/* Polices choisies dans le panneau « Affichage ».
+   (La taille du texte, elle, est un réglage continu : display.js donne
+   sa valeur à --font-scale, dans l'attribut style de <html>.)
    Serif : Newsreader pour le texte des pages et les titres (h1 à h6,
    en graisse 600), Aleo pour les menus et la navigation.
    Lisible : Inclusive Sans partout.
@@ -182,10 +184,6 @@
   --font-title: var(--font-text);
 }
 
-:root[data-size="0"] { --font-scale: 0.875; }
-:root[data-size="2"] { --font-scale: 1.125; }
-:root[data-size="3"] { --font-scale: 1.25; }
-:root[data-size="4"] { --font-scale: 1.375; }
 
 
 /* ==========================================================================
@@ -1190,11 +1188,11 @@ pre > code {
 }
 
 .display-choices legend,
-.display-size label {
+.display-size-label {
   display: block;
   margin-bottom: 0.4rem;
   padding: 0;
-  font-size: var(--font-size-small);
+  font-size: 14px; /* fixe, comme tout le panneau */
   color: var(--color-grey-dark);
 }
 
@@ -1258,6 +1256,15 @@ pre > code {
   margin-bottom: 1rem;
 }
 
+.display-size-label {
+  display: flex;
+  justify-content: space-between;
+}
+
+.display-size-label output {
+  font-variant-numeric: tabular-nums;
+}
+
 .display-size-control {
   display: flex;
   align-items: center;
@@ -1284,7 +1291,7 @@ pre > code {
   background: transparent;
   color: var(--color-text);
   font: inherit;
-  font-size: var(--font-size-small);
+  font-size: 14px;
   cursor: pointer;
 }
 

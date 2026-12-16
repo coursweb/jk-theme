@@ -21,10 +21,13 @@
     (function () {
       try {
         var s = JSON.parse(localStorage.getItem('jk-theme-display')) || {};
-        var ok = { theme: /^(light|sepia|dark)$/, font: /^(serif|legible|source)$/, size: /^[0234]$/ };
+        var html = document.documentElement;
+        var ok = { theme: /^(light|sepia|dark)$/, font: /^(serif|legible|source)$/ };
         for (var k in ok) {
-          if (ok[k].test(s[k])) document.documentElement.setAttribute('data-' + k, s[k]);
+          if (ok[k].test(s[k])) html.setAttribute('data-' + k, s[k]);
         }
+        var size = { '0': 0.88, '2': 1.13, '3': 1.25, '4': 1.38 }[s.size] || parseFloat(s.size);
+        if (size >= 0.85 && size <= 1.5) html.style.setProperty('--font-scale', size);
       } catch (e) {}
     })();
   </script>

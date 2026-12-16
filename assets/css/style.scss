@@ -99,7 +99,7 @@
   --color-fill-brand: light-dark(#007d6e, #005f53);    /* bleu-vert */
   --color-fill-contrast: light-dark(#c400d0, #9a00a3); /* rose */
 
-  --color-grey: light-dark(#828282, #c1b4ba);      /* texte secondaire (5,1:1 en sombre) */
+  --color-grey: light-dark(#6b6b6b, #c1b4ba);      /* texte secondaire (AA : 5,3:1 en clair, 5,1:1 en sombre) */
   --color-grey-light: light-dark(#cfcfcf, #705c67); /* bordures, filets */
   --color-grey-dark: light-dark(#424242, #f0f0f0);  /* titres, gras (9:1 en sombre) */
   --color-image-border: light-dark(#aaa, #705c67);
@@ -146,7 +146,7 @@
   --color-text: #3b2f22;
   --color-background: #f6efe1;
   --color-brand-dark: #00715f;
-  --color-grey: #7d6e5a;
+  --color-grey: #6f604c;
   --color-grey-light: #dccfb6;
   --color-grey-dark: #4a3b28;
   --color-image-border: #c9b99c;

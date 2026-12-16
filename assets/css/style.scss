@@ -583,6 +583,11 @@ pre > code {
   padding-left: var(--spacing-half);
 }
 
+/* La marge de la colonne suffit (pas de fusion des marges en grille) */
+.footer-col > :last-child {
+  margin-bottom: 0;
+}
+
 /* « Autres cours » : colonne du pied de page (_includes/footer-nav.html) */
 .footer-nav-title {
   margin: 0 0 0.3em;
@@ -664,9 +669,15 @@ pre > code {
   }
 }
 
+/* Mobile : une colonne, la description du cours en premier */
 @media screen and (max-width: 600px) {
-  .footer-col-wrapper {
-    display: block;
+  .footer-col-wrapper,
+  .footer-col-wrapper:not(:has(.footer-nav)) {
+    grid-template-columns: 100%;
+  }
+
+  .footer-col-3 {
+    order: -1;
   }
 }
 

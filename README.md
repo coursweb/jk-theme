@@ -113,6 +113,14 @@ Par défaut, GitHub Pages donne l'heure en UTC. Pour l'heure suisse, ajouter dan
 timezone: Europe/Zurich
 ```
 
+Pour afficher la licence du contenu :
+
+```
+license: CC BY-SA 4.0
+```
+
+Pour les licences Creative Commons (`CC BY…`, `CC0`), le lien vers le texte de la licence est ajouté automatiquement. Pour une autre licence, indiquer son adresse avec `license_url`.
+
 Pour masquer ce bloc : `footer_meta: false`.
 
 ## Boutons de la page et réglages d'affichage

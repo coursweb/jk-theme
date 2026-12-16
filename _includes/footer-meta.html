@@ -8,6 +8,7 @@
     issue, titre déjà rempli), proposer une modification ;
   - contributeurs du dépôt (avec leur avatar GitHub) et nombre de
     leurs commits ;
+  - licence du contenu, si `license` est défini dans _config.yml ;
   - « Réalisé avec Jekyll et jk-theme ».
 
   Les informations GitHub (site.github) sont fournies par GitHub Pages
@@ -16,7 +17,11 @@
   GitHub ne donne pas les contributeurs d'une page : le lien
   « Historique de cette page » mène à la liste de ses commits.
 
-  Option : `footer_meta: false` dans _config.yml masque ce bloc.
+  Options dans _config.yml :
+  - `license: CC BY-SA 4.0` affiche la licence du contenu. Pour les
+    licences Creative Commons (CC BY…, CC0), le lien vers le texte de
+    la licence est ajouté automatiquement ; sinon, `license_url`.
+  - `footer_meta: false` masque ce bloc.
 
 {% endcomment %}
 {% unless site.footer_meta == false %}
@@ -26,6 +31,23 @@
 {% assign people = gh.contributors | where_exp: "c", "c.type != 'Bot'" %}
 {% assign commits = 0 %}
 {% for c in people %}{% assign commits = commits | plus: c.contributions %}{% endfor %}
+
+{% comment %} Licence : lien automatique pour Creative Commons {% endcomment %}
+{% assign license_url = site.license_url %}
+{% if site.license and license_url == nil %}
+  {% assign lic = site.license | upcase | strip %}
+  {% assign lic_parts = lic | split: " " %}
+  {% if lic_parts[0] == "CC0" %}
+    {% assign license_url = "https://creativecommons.org/publicdomain/zero/1.0/" %}
+  {% elsif lic_parts[0] == "CC" and lic_parts[1] contains "BY" %}
+    {% assign lic_code = lic_parts[1] | downcase %}
+    {% assign lic_version = lic_parts[2] | default: "4.0" %}
+    {% capture license_url %}https://creativecommons.org/licenses/{{ lic_code }}/{{ lic_version }}/{% endcapture %}
+  {% endif %}
+  {% if license_url and lang_code != "en" and license_url contains "creativecommons.org" %}
+    {% assign license_url = license_url | append: "deed.fr" %}
+  {% endif %}
+{% endif %}
 
 {% if lang_code == "en" %}
   {% capture built %}{{ site.time | date: "%B %-d, %Y, %H:%M %Z" }}{% endcapture %}
@@ -40,6 +62,7 @@
   {% assign t_report_title = "Error: " %}
   {% assign t_report_body = "Page: " %}
   {% assign t_edit = "Suggest a change" %}
+  {% assign t_license = "Content licensed under" %}
   {% capture t_made %}Made with <a href="https://jekyllrb.com/">Jekyll</a> {{ jekyll.version }} and the <a href="https://github.com/coursweb/jk-theme">jk-theme</a> theme.{% endcapture %}
 {% else %}
   {% assign months = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," %}
@@ -58,6 +81,7 @@
   {% assign t_report_title = "Erreur : " %}
   {% assign t_report_body = "Page : " %}
   {% assign t_edit = "Proposer une modification" %}
+  {% assign t_license = "Contenu sous licence" %}
   {% capture t_made %}Réalisé avec <a href="https://jekyllrb.com/">Jekyll</a> {{ jekyll.version }} et le thème <a href="https://github.com/coursweb/jk-theme">jk-theme</a>.{% endcapture %}
 {% endif %}
 
@@ -89,6 +113,9 @@
     <a class="footer-contributor" href="{{ c.html_url }}">{% if c.avatar_url %}<img src="{{ c.avatar_url }}{% if c.avatar_url contains '?' %}&amp;{% else %}?{% endif %}s=48" alt="" width="24" height="24" loading="lazy">{% endif %}{{ c.login }}</a>
     {% endfor %}{% if people.size > 12 %}<span>…</span>{% endif %}
   </p>
+  {% endif %}
+  {% if site.license %}
+  <p>{{ t_license }} {% if license_url %}<a rel="license" href="{{ license_url }}">{{ site.license }}</a>{% else %}{{ site.license }}{% endif %}.</p>
   {% endif %}
   <p>{{ t_made }}</p>
 </div>

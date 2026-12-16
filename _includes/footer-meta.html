@@ -63,7 +63,7 @@
   {% assign t_report_body = "Page: " %}
   {% assign t_edit = "Suggest a change" %}
   {% assign t_license = "Content licensed under" %}
-  {% capture t_made %}Made with <a href="https://jekyllrb.com/">Jekyll</a> {{ jekyll.version }} and the <a href="https://github.com/coursweb/jk-theme">jk-theme</a> theme.{% endcapture %}
+  {% capture t_made %}Made with <a href="https://jekyllrb.com/">Jekyll</a> {{ jekyll.version }} and <a href="https://github.com/coursweb/jk-theme">jk-theme</a>.{% endcapture %}
 {% else %}
   {% assign months = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," %}
   {% assign month_index = site.time | date: "%-m" | minus: 1 %}
@@ -82,7 +82,7 @@
   {% assign t_report_body = "Page : " %}
   {% assign t_edit = "Proposer une modification" %}
   {% assign t_license = "Contenu sous licence" %}
-  {% capture t_made %}Réalisé avec <a href="https://jekyllrb.com/">Jekyll</a> {{ jekyll.version }} et le thème <a href="https://github.com/coursweb/jk-theme">jk-theme</a>.{% endcapture %}
+  {% capture t_made %}Réalisé avec <a href="https://jekyllrb.com/">Jekyll</a> {{ jekyll.version }} et <a href="https://github.com/coursweb/jk-theme">jk-theme</a>.{% endcapture %}
 {% endif %}
 
 <div class="wrapper footer-meta">

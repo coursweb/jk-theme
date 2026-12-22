@@ -3,9 +3,9 @@
   Informations de publication, dans le pied de page (footer.html) :
   sous les colonnes, ou à gauche sous le menu latéral dès 1400px de large.
   - date et heure de génération du site (site.time) ;
-  - commit publié et lien vers l'historique de la page sur GitHub ;
-  - liens vers le dépôt : code source, signaler une erreur (nouvelle
-    issue, titre déjà rempli), proposer une modification ;
+  - commit publié, avec un lien vers GitHub ;
+  - liens vers le dépôt : signaler une erreur (nouvelle issue, titre
+    déjà rempli), proposer une modification ;
   - contributeurs du dépôt (avec leur avatar GitHub) et nombre de
     leurs commits ;
   - licence du contenu, si `license` est défini dans _config.yml ;
@@ -14,8 +14,6 @@
   Les informations GitHub (site.github) sont fournies par GitHub Pages
   lors du build (plugin jekyll-github-metadata). En local, elles sont
   absentes et ces lignes ne s'affichent pas.
-  GitHub ne donne pas les contributeurs d'une page : le lien
-  « Historique de cette page » mène à la liste de ses commits.
 
   Options dans _config.yml :
   - `license: CC BY-SA 4.0` affiche la licence du contenu. Pour les
@@ -53,11 +51,9 @@
   {% capture built %}{{ site.time | date: "%B %-d, %Y, %H:%M %Z" }}{% endcapture %}
   {% assign t_built = "Page generated on" %}
   {% assign t_version = "Version" %}
-  {% assign t_history = "History of this page" %}
   {% assign t_contributors = "Contributors" %}
   {% assign t_commits = "commits" %}
   {% assign t_colon = ":" %}
-  {% assign t_source = "Source code" %}
   {% assign t_report = "Report an error" %}
   {% assign t_report_title = "Error: " %}
   {% assign t_report_body = "Page: " %}
@@ -72,11 +68,9 @@
   {% capture built %}{{ day }} {{ months[month_index] }} {{ site.time | date: "%Y" }} à {{ site.time | date: "%H:%M %Z" }}{% endcapture %}
   {% assign t_built = "Page générée le" %}
   {% assign t_version = "Version" %}
-  {% assign t_history = "Historique de cette page" %}
   {% assign t_contributors = "Contributeurs" %}
   {% assign t_commits = "commits" %}
   {% assign t_colon = "&nbsp;:" %}
-  {% assign t_source = "Code source" %}
   {% assign t_report = "Signaler une erreur" %}
   {% assign t_report_title = "Erreur : " %}
   {% assign t_report_body = "Page : " %}
@@ -91,15 +85,11 @@
     {% if gh.repository_url and gh.build_revision %}
     <span>{{ t_version }} <a href="{{ gh.repository_url }}/commit/{{ gh.build_revision }}"><code>{{ gh.build_revision | slice: 0, 7 }}</code></a></span>
     {% endif %}
-    {% if gh.repository_url and page.path %}
-    <span><a href="{{ gh.repository_url }}/commits/{{ branch }}/{{ page.path }}">{{ t_history }}</a></span>
-    {% endif %}
   </p>
   {% if gh.repository_url %}
   {% assign issue_title = t_report_title | append: page.title | url_encode %}
   {% assign issue_body = page.url | absolute_url | prepend: t_report_body | url_encode %}
   <p class="footer-meta-list">
-    <span><a href="{{ gh.repository_url }}">{{ t_source }}</a></span>
     <span><a href="{{ gh.repository_url }}/issues/new?title={{ issue_title }}&amp;body={{ issue_body }}">{{ t_report }}</a></span>
     {% if page.path %}
     <span><a href="{{ gh.repository_url }}/edit/{{ branch }}/{{ page.path }}">{{ t_edit }}</a></span>

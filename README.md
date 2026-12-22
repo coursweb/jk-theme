@@ -100,8 +100,8 @@ Une colonne « Autres cours » reprend les liens du menu principal (`chapters`),
 Plus bas, une ligne discrète (à gauche sous le menu à partir de 1400px de large) indique :
 
 - la date et l'heure de génération de la page ;
-- la version publiée (le commit) et un lien vers l'historique de la page sur GitHub, qui montre aussi qui l'a modifiée ;
-- des liens vers le dépôt : code source, « Signaler une erreur » (ouvre une issue GitHub avec le titre de la page déjà rempli) et « Proposer une modification » ;
+- la version publiée, avec un lien vers le commit sur GitHub ;
+- des liens vers le dépôt : « Signaler une erreur » (ouvre une issue GitHub avec le titre de la page déjà rempli) et « Proposer une modification » ;
 - les contributeurs du dépôt, avec leur avatar GitHub, et leur nombre de commits (sans les robots) ;
 - « Réalisé avec Jekyll et le thème jk-theme ».
 

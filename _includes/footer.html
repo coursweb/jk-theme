@@ -6,7 +6,12 @@
 
     {% include footer-search.html %}
 
+    {% comment %} Ordre de lecture : la description du cours en premier {% endcomment %}
     <div class="footer-col-wrapper">
+      <div class="footer-col footer-col-3">
+        {% if site.footer_col_3 %}{{ site.footer_col_3 }}{% else %}{{ site.description }}{% endif %}
+      </div>
+
       <div class="footer-col footer-col-1">
         {{ site.footer_col_1 }}
       </div>
@@ -16,10 +21,6 @@
       </div>
 
       {% include footer-nav.html %}
-
-      <div class="footer-col footer-col-3">
-        {% if site.footer_col_3 %}{{ site.footer_col_3 }}{% else %}{{ site.description }}{% endif %}
-      </div>
     </div>
 
   </div>

@@ -83,7 +83,7 @@ Si vous voulez inclure le contenu du README, p.ex. dans votre page d'accueil, vo
 
 ## Configurer le pied de page
 
-Le pied de page est divisé en trois colonnes, plus la colonne « Autres cours » (voir plus bas). Le contenu peut être renseigné dans `_config.yml` de la façon suivante:
+Sur grand écran, le pied de page a trois colonnes : `footer_col_3` (à défaut, la `description` du site) avec `footer_col_1` en dessous, puis `footer_col_2`, puis « Autres cours » (voir plus bas). Le contenu peut être renseigné dans `_config.yml` de la façon suivante:
 
 ```
 footer_col_1: <ul class="contact-list">

@@ -86,7 +86,7 @@
     <span>{{ t_version }} <a href="{{ gh.repository_url }}/commit/{{ gh.build_revision }}"><code>{{ gh.build_revision | slice: 0, 7 }}</code></a></span>
     {% endif %}
   </p>
-  {% if gh.repository_url %}
+  {% if gh.repository_url and page.url != '/404.html' %}
   {% assign issue_title = t_report_title | append: page.title | url_encode %}
   {% assign issue_body = page.url | absolute_url | prepend: t_report_body | url_encode %}
   <p class="footer-meta-list">

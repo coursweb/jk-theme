@@ -4,7 +4,8 @@
 
     <h2 class="footer-heading">{{ site.title }}</h2>
 
-    {% include footer-search.html %}
+    {% comment %} Page 404 : le champ de recherche est dans le contenu {% endcomment %}
+    {% unless page.url == '/404.html' %}{% include footer-search.html %}{% endunless %}
 
     {% comment %} Ordre de lecture : la description du cours en premier {% endcomment %}
     <div class="footer-col-wrapper">

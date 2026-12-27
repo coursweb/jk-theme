@@ -160,6 +160,12 @@ nav_prev_next_label: Page précédente et suivante  # nom des liens Précédent 
 nav_footer_label: Autres cours               # titre de la colonne « Autres cours » du pied de page
 ```
 
+## Page d'erreur 404
+
+Chaque cours a automatiquement une page « Page introuvable » (`/404.html`, fichier `assets/404.html` du thème). GitHub Pages l'affiche pour toute adresse inexistante du cours. Elle propose la recherche, le menu, un lien vers l'accueil et un lien pour signaler l'adresse sur GitHub.
+
+Pour la remplacer dans un cours, y créer un fichier `assets/404.html` avec `permalink: /404.html` dans son en-tête.
+
 ## Bloquer l'indexation
 
 L'indexation par les moteurs de recherche peut être empêchée en ajoutant le paramètre suivant à `_config.yml`:
@@ -167,6 +173,8 @@ L'indexation par les moteurs de recherche peut être empêchée en ajoutant le p
 ```
 robots: noindex, nofollow
 ```
+
+Pour une seule page, mettre `robots: noindex` dans son en-tête.
 
 ## Licence
 

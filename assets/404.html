@@ -1,0 +1,57 @@
+---
+# Page d'erreur 404, publiée à la racine de chaque cours : GitHub Pages
+# l'affiche (avec le statut 404) pour toute adresse inexistante du cours.
+# Elle est dans assets/ car un `remote_theme` ne transmet que ce dossier,
+# _includes, _layouts et _sass.
+# `layout: default` et non `page` : elle reste hors des menus, du sitemap
+# et de la recherche.
+# L'adresse demandée peut être à n'importe quelle profondeur : toujours
+# utiliser relative_url pour les liens, jamais de chemin relatif.
+layout: default
+permalink: /404.html
+robots: noindex
+---
+{% assign lang_code = site.lang | default: "fr" | slice: 0, 2 | downcase %}
+{% if lang_code == "en" %}
+  {% assign t_title = "Page not found" %}
+  {% assign t_text = "There is no page at this address (error 404). It may contain a typo, or the page may have been moved or deleted." %}
+  {% assign t_help = "You can search this course, choose a page from the menu, or" %}
+  {% assign t_help_no_search = "You can choose a page from the menu, or" %}
+  {% assign t_home = "go to the course home page" %}
+  {% assign t_report = "Report this broken link" %}
+  {% assign t_issue = "Page not found: " %}
+  {% assign t_from = "Link found on: " %}
+{% else %}
+  {% assign t_title = "Page introuvable" %}
+  {% assign t_text = "Il n'y a pas de page à cette adresse (erreur 404). Elle contient peut-être une faute de frappe, ou la page a été déplacée ou supprimée." %}
+  {% assign t_help = "Pour continuer : chercher dans le cours, choisir une page dans le menu, ou" %}
+  {% assign t_help_no_search = "Pour continuer : choisir une page dans le menu, ou" %}
+  {% assign t_home = "aller à l'accueil du cours" %}
+  {% assign t_report = "Signaler ce lien cassé" %}
+  {% assign t_issue = "Page introuvable : " %}
+  {% assign t_from = "Lien trouvé sur : " %}
+{% endif %}
+<article class="post">
+
+  <header class="post-header">
+    <h1 class="post-title">{{ t_title }}</h1>
+  </header>
+
+  <div id="post-content" class="post-content">
+    <p>{{ t_text }}</p>
+    <p>{% if site.search == false %}{{ t_help_no_search }}{% else %}{{ t_help }}{% endif %} <a href="{{ '/' | relative_url }}">{{ t_home }}</a>.</p>
+    {% include footer-search.html %}
+    {% if site.github.repository_url %}
+    <p><a id="report-404" href="{{ site.github.repository_url }}/issues/new">{{ t_report }}</a></p>
+    <script>
+      /* Issue GitHub préremplie avec l'adresse demandée et la page d'origine */
+      (function () {
+        var link = document.getElementById('report-404');
+        var body = location.href + (document.referrer ? '\n\n' + {{ t_from | jsonify }} + document.referrer : '');
+        link.href += '?title=' + encodeURIComponent({{ t_issue | jsonify }} + location.pathname) + '&body=' + encodeURIComponent(body);
+      })();
+    </script>
+    {% endif %}
+  </div>
+
+</article>

@@ -2,11 +2,18 @@
   <meta charset="utf-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  {% if site.robots %}
-  <meta name="robots" content="{{ site.robots }}">
+  {% assign robots = page.robots | default: site.robots %}
+  {% if robots %}
+  <meta name="robots" content="{{ robots }}">
+  {% endif %}
+  {% comment %} Page d'erreur (assets/404.html) : titre selon la langue, pas de canonical {% endcomment %}
+  {% assign page_title = page.title %}
+  {% if page.url == '/404.html' and page_title == nil %}
+    {% assign lang_code = site.lang | default: "fr" | slice: 0, 2 | downcase %}
+    {% if lang_code == "en" %}{% assign page_title = "Page not found" %}{% else %}{% assign page_title = "Page introuvable" %}{% endif %}
   {% endif %}
 
-  <title>{% if page.seo_title %}{{ page.seo_title | escape }}{% elsif page.title and page.title != site.title %}{{ page.title | escape }} – {{ site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
+  <title>{% if page.seo_title %}{{ page.seo_title | escape }}{% elsif page_title and page_title != site.title %}{{ page_title | escape }} – {{ site.title | escape }}{% else %}{{ site.title | escape }}{% endif %}</title>
   <meta name="description"
     content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
   {% include favicon.html %}
@@ -35,7 +42,9 @@
   | append: site.github.build_revision
   | relative_url
   }}">
+  {% unless page.url == '/404.html' %}
   <link rel="canonical" href="{{ page.url | replace:'index.html','' | prepend: site.baseurl | prepend: site.url }}">
+  {% endunless %}
   {% comment %} Script CodePen chargé seulement si la page contient un embed {% endcomment %}
   {% if content contains 'codepen' %}
   <script async src="https://cpwebassets.codepen.io/assets/embed/ei.js"></script>

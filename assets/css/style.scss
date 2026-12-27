@@ -538,6 +538,11 @@ pre > code {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  /* L'espace vertical vient de l'en-tête, pas du menu : le titre n'est
+     jamais collé au bord, même seul sur sa ligne */
+  row-gap: 0.5em;
+  padding-top: 0.5em;
+  padding-bottom: 0.5em;
 }
 
 .site-title {
@@ -931,7 +936,6 @@ pre > code {
 
 .site-nav {
   line-height: 2em;
-  margin: 0.5em 0;
 }
 
 .site-nav .menu-icon {
@@ -953,28 +957,38 @@ pre > code {
   text-decoration: underline;
 }
 
-/* Mobile : menu déroulant au survol de l'icône */
+/* Mobile : titre à gauche, bouton du menu à droite sur la même ligne.
+   Le menu s'ouvre au survol, au toucher ou au focus clavier, par-dessus
+   la page. */
 
 @media screen and (max-width: 600px) {
+  .site-header .wrapper {
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 1em;
+  }
+
+  .site-title {
+    margin-right: 0;
+    line-height: 1.15; /* titres sur deux lignes */
+  }
+
   .site-nav {
-    position: absolute;
-    top: 9px;
-    right: var(--spacing-half);
-    background-color: var(--color-background);
-    border: 1px solid var(--color-grey-light);
-    border-radius: 5px;
-    text-align: right;
+    position: relative; /* repère pour le menu déroulant */
+    flex: none;
     z-index: 5;
   }
 
   .site-nav .menu-icon {
-    display: block;
-    margin-left: auto; /* à droite */
-    width: 36px;
-    height: 26px;
-    line-height: 0;
-    padding-top: 10px;
-    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--color-grey-light);
+    border-radius: 5px;
   }
 
   .site-nav .menu-icon > svg {
@@ -988,20 +1002,25 @@ pre > code {
 
   .site-nav .trigger {
     display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 11em;
+    padding: 0.4em 0;
+    background-color: var(--color-background);
+    border: 1px solid var(--color-grey-light);
+    border-radius: 5px;
+    box-shadow: 0 4px 12px #00000033;
   }
 
-  .site-nav:hover .trigger {
+  .site-nav:hover .trigger,
+  .site-nav:focus-within .trigger {
     display: block;
-    padding-bottom: 5px;
   }
 
   .site-nav .page-link {
     display: block;
-    padding: 5px 10px 5px 20px;
-  }
-
-  .site-nav .page-link:not(:last-child) {
-    margin-right: 0;
+    padding: 0.5em 1em;
   }
 }
 

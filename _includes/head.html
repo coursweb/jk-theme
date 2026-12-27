@@ -6,7 +6,7 @@
   <meta name="robots" content="{{ site.robots }}">
   {% endif %}
 
-  <title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <title>{{ page.seo_title | default: page.title | default: site.title | escape }}</title>
   <meta name="description"
     content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
   {% include favicon.html %}
